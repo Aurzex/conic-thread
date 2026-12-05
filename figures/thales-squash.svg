@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 250" width="760" height="250" role="img" aria-label="Thales 定理在压缩下的像：斜率积从 -1 变成 e 平方减 1">
+  <style>
+    .ink  { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .thin { fill:none; stroke:currentColor; stroke-width:1; opacity:.4; stroke-dasharray:4 4; }
+    .ray  { fill:none; stroke:currentColor; stroke-width:1.4; opacity:.85; }
+    .dot  { fill:currentColor; }
+    .lbl  { fill:currentColor; font:600 13px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .sub  { fill:currentColor; font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; opacity:.72; }
+    .eq   { fill:currentColor; font:italic 14px/1.3 Georgia,"Times New Roman",serif; }
+  </style>
+
+  <!-- left: circle with a right angle in the semicircle -->
+  <circle class="ink" cx="150" cy="125" r="76"/>
+  <line class="thin" x1="60" y1="125" x2="240" y2="125"/>
+  <line class="ray" x1="112.2" y1="59.2" x2="74" y2="125"/>
+  <line class="ray" x1="112.2" y1="59.2" x2="226" y2="125"/>
+  <path class="ink" d="M 105.0 71.3 L 117.1 78.3 L 124.1 66.2" stroke-width="1.4"/>
+  <circle class="dot" cx="74" cy="125" r="3"/>
+  <circle class="dot" cx="226" cy="125" r="3"/>
+  <circle class="dot" cx="112.2" cy="59.2" r="3"/>
+  <text class="lbl" x="60" y="142" text-anchor="middle">A</text>
+  <text class="lbl" x="240" y="142" text-anchor="middle">B</text>
+  <text class="lbl" x="104" y="50" text-anchor="middle">P</text>
+  <text class="lbl" x="150" y="228" text-anchor="middle">&#22278;</text>
+  <text class="eq" x="150" y="246" text-anchor="middle">k&#8321;k&#8322; = &#8722;1</text>
+
+  <!-- compression arrow -->
+  <line class="ray" x1="300" y1="125" x2="418" y2="125"/>
+  <polygon points="418,125 408,120.5 408,129.5" fill="currentColor"/>
+  <text class="eq" x="359" y="112" text-anchor="middle">y &#8614; &#963;y</text>
+  <text class="sub" x="359" y="152" text-anchor="middle">&#27839;&#19968;&#20010;&#26041;&#21521;&#21387;&#32553;</text>
+
+  <!-- right: ellipse, same construction -->
+  <ellipse class="ink" cx="600" cy="125" rx="76" ry="46"/>
+  <line class="thin" x1="510" y1="125" x2="690" y2="125"/>
+  <line class="ray" x1="562.2" y1="85.2" x2="524" y2="125"/>
+  <line class="ray" x1="562.2" y1="85.2" x2="676" y2="125"/>
+  <circle class="dot" cx="524" cy="125" r="3"/>
+  <circle class="dot" cx="676" cy="125" r="3"/>
+  <circle class="dot" cx="562.2" cy="85.2" r="3"/>
+  <text class="lbl" x="510" y="142" text-anchor="middle">A</text>
+  <text class="lbl" x="690" y="142" text-anchor="middle">B</text>
+  <text class="lbl" x="554" y="76" text-anchor="middle">P&#8242;</text>
+  <text class="lbl" x="600" y="228" text-anchor="middle">&#26925;&#22278;</text>
+  <text class="eq" x="600" y="246" text-anchor="middle">k&#8321;&#8242;k&#8322;&#8242; = &#8722;&#963;&#178; = e&#178; &#8722; 1</text>
+
+  <!-- note -->
+  <text class="sub" x="600" y="46" text-anchor="middle">&#30452;&#35282;&#19981;&#20877;&#26159;&#30452;&#35282;&#65292;&#20294;&#20056;&#31215;&#20173;&#26159;&#23450;&#20540;</text>
+</svg>

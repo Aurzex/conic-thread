@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 570" width="760" height="570" role="img" aria-label="Dandelin 双球的轴截面：圆锥、两个内切球、截面与两个切点">
+  <style>
+    .cone  { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; }
+    .plane { fill:none; stroke:currentColor; stroke-width:2.2; stroke-linecap:round; }
+    .sph   { fill:currentColor; fill-opacity:.05; stroke:currentColor; stroke-width:1.5; }
+    .cut   { fill:none; stroke:currentColor; stroke-width:1.1; stroke-dasharray:6 5; opacity:.65; }
+    .gen   { fill:none; stroke:currentColor; stroke-width:1.3; }
+    .aux   { fill:none; stroke:currentColor; stroke-width:1.2; stroke-dasharray:4 4; opacity:.9; }
+    .dot   { fill:currentColor; }
+    .lbl   { fill:currentColor; font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .sub   { fill:currentColor; font:12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; opacity:.72; }
+    .eq    { fill:currentColor; font:italic 13px/1.2 Georgia,"Times New Roman",serif; }
+  </style>
+
+  <!-- 圆锥（轴截面为三角形） -->
+  <line class="cone" x1="370" y1="50" x2="209.8" y2="490"/>
+  <line class="cone" x1="370" y1="50" x2="530.2" y2="490"/>
+  <line class="cut"  x1="209.8" y1="490" x2="530.2" y2="490"/>
+  <line class="cut"  x1="370" y1="50" x2="370" y2="500"/>
+
+  <!-- 半顶角 α -->
+  <path class="aux" d="M 370 90 A 40 40 0 0 1 383.7 87.6"/>
+
+  <!-- 两个内切球 -->
+  <circle class="sph" cx="370" cy="200" r="51.3"/>
+  <circle class="sph" cx="370" cy="366.6" r="108.3"/>
+
+  <!-- 两球与圆锥面相切所得的两个圆 -->
+  <line class="cut" x1="321.8" y1="182.5" x2="418.2" y2="182.5"/>
+  <line class="cut" x1="268.3" y1="329.6" x2="471.7" y2="329.6"/>
+
+  <!-- 截面 -->
+  <line class="plane" x1="285" y1="228.1" x2="475" y2="285.1"/>
+
+  <!-- 过 P 的母线，交两切圆于 P1、P2 -->
+  <line class="gen" x1="370" y1="50" x2="297.8" y2="329.6"/>
+
+  <!-- PF1 -->
+  <line class="aux" x1="321.2" y1="239.0" x2="355.3" y2="249.1"/>
+
+  <!-- 点 -->
+  <circle class="dot" cx="370" cy="50" r="3"/>
+  <circle class="dot" cx="355.3" cy="249.1" r="3.2"/>
+  <circle class="dot" cx="401.1" cy="263.0" r="3.2"/>
+  <circle class="dot" cx="321.2" cy="239.0" r="3.2"/>
+  <circle class="dot" cx="335.8" cy="182.5" r="2.8"/>
+  <circle class="dot" cx="297.8" cy="329.6" r="2.8"/>
+  <circle class="dot" cx="303.2" cy="233.6" r="2.6"/>
+  <circle class="dot" cx="453.2" cy="278.6" r="2.6"/>
+
+  <!-- 标注 -->
+  <text class="lbl" x="379" y="46">S</text>
+  <text class="eq"  x="388" y="86">&#945;</text>
+  <text class="lbl" x="343" y="244">F&#8321;</text>
+  <text class="lbl" x="408" y="260">F&#8322;</text>
+  <text class="lbl" x="308" y="230">P</text>
+  <text class="lbl" x="314" y="170">P&#8321;</text>
+  <text class="lbl" x="278" y="344">P&#8322;</text>
+  <text class="sub" x="424" y="176">c&#8321;</text>
+  <text class="sub" x="478" y="322">c&#8322;</text>
+  <text class="sub" x="480" y="290">&#25130;&#38754; &#960;</text>
+  <text class="sub" x="296" y="248" text-anchor="end">A</text>
+  <text class="sub" x="464" y="294">B</text>
+
+  <text class="sub" x="30" y="540">&#36724;&#25130;&#38754;&#22270;&#65306;&#20004;&#20010;&#20869;&#20999;&#29699;&#22312;&#27492;&#22270;&#20013;&#21363;&#20026;&#20004;&#20010;&#22278;&#65292;&#20998;&#21035;&#20999;&#20110;&#20004;&#26465;&#27597;&#32447;&#19982;&#25130;&#38754;</text>
+</svg>

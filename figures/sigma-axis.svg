@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 270" width="780" height="270" role="img" aria-label="压缩率 sigma 的连续谱：圆、椭圆、抛物线、双曲线">
+  <style>
+    .ink   { fill:none; stroke:currentColor; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+    .thin  { fill:none; stroke:currentColor; stroke-width:1; opacity:.45; }
+    .axis  { fill:none; stroke:currentColor; stroke-width:1.3; }
+    .ghost { fill:none; stroke:currentColor; stroke-width:1.2; stroke-dasharray:5 5; opacity:.5; }
+    .tick  { stroke:currentColor; stroke-width:1.3; }
+    .lbl   { fill:currentColor; font:600 14px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .sub   { fill:currentColor; font:12px/1.3 system-ui,-apple-system,"Segoe UI",sans-serif; opacity:.7; }
+    .eq    { fill:currentColor; font:italic 13px/1.3 Georgia,"Times New Roman",serif; opacity:.85; }
+  </style>
+
+  <!-- main axis -->
+  <line class="axis" x1="40" y1="195" x2="742" y2="195"/>
+  <polygon points="742,195 732,191 732,199" fill="currentColor"/>
+
+  <!-- boundary between sigma^2>0 and sigma^2<0 -->
+  <line class="ghost" x1="620" y1="42" x2="620" y2="195"/>
+
+  <!-- ticks -->
+  <g class="tick">
+    <line x1="150" y1="190" x2="150" y2="200"/>
+    <line x1="360" y1="190" x2="360" y2="200"/>
+    <line x1="520" y1="190" x2="520" y2="200"/>
+    <line x1="620" y1="190" x2="620" y2="200"/>
+    <line x1="700" y1="190" x2="700" y2="200"/>
+  </g>
+  <text class="eq" x="150" y="216" text-anchor="middle">&#963;&#178; = 1</text>
+  <text class="eq" x="360" y="216" text-anchor="middle">0 &lt; &#963;&#178; &lt; 1</text>
+  <text class="eq" x="520" y="216" text-anchor="middle">&#963;&#178; = 0</text>
+  <text class="eq" x="700" y="216" text-anchor="middle">&#963;&#178; &lt; 0</text>
+
+  <!-- circle -->
+  <circle class="ink" cx="150" cy="112" r="46"/>
+  <circle cx="150" cy="112" r="2.6" fill="currentColor"/>
+  <text class="lbl" x="150" y="248" text-anchor="middle">&#22278;</text>
+  <text class="sub" x="150" y="264" text-anchor="middle">e = 0</text>
+
+  <!-- ellipse -->
+  <ellipse class="ink" cx="360" cy="112" rx="58" ry="32"/>
+  <circle cx="360" cy="112" r="2.6" fill="currentColor"/>
+  <circle cx="329" cy="112" r="2.2" fill="currentColor"/>
+  <circle cx="391" cy="112" r="2.2" fill="currentColor"/>
+  <text class="lbl" x="360" y="248" text-anchor="middle">&#26925;&#22278;</text>
+  <text class="sub" x="360" y="264" text-anchor="middle">0 &lt; e &lt; 1</text>
+
+  <!-- parabola -->
+  <path class="ink" d="M 492 112 Q 534 108 604 62"/>
+  <path class="ink" d="M 492 112 Q 534 116 604 162"/>
+  <circle cx="492" cy="112" r="2.6" fill="currentColor"/>
+  <circle cx="530" cy="112" r="2.2" fill="currentColor"/>
+  <text class="lbl" x="530" y="248" text-anchor="middle">&#25243;&#29289;&#32447;</text>
+  <text class="sub" x="530" y="264" text-anchor="middle">e = 1</text>
+
+  <!-- hyperbola -->
+  <path class="ink" d="M 752 60 Q 706 112 752 164"/>
+  <path class="ink" d="M 648 60 Q 694 112 648 164"/>
+  <circle cx="700" cy="112" r="2.6" fill="currentColor"/>
+  <text class="lbl" x="700" y="248" text-anchor="middle">&#21452;&#26354;&#32447;</text>
+  <text class="sub" x="700" y="264" text-anchor="middle">e &gt; 1</text>
+
+  <!-- axis labels -->
+  <text class="sub" x="46" y="184" text-anchor="start">&#8220;&#27809;&#21387;&#8221;</text>
+  <text class="sub" x="626" y="184" text-anchor="start">&#8220;&#34394;&#21387;&#32553;&#8221;</text>
+  <text class="sub" x="360" y="36" text-anchor="middle">&#20174;&#22278;&#21040;&#21452;&#26354;&#32447;&#65306;&#19968;&#26465; &#963; &#36724;&#19978;&#30340;&#22235;&#27573;</text>
+</svg>

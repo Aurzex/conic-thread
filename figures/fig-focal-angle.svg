@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 430" width="760" height="430" role="img" aria-label="焦点弦的倾斜角形式：两段长度为 l/(1+e cos α) 与 l/(1−e cos α)">
+  <style>
+    .ell { fill:none; stroke:currentColor; stroke-width:1.8; }
+    .thick { fill:none; stroke:currentColor; stroke-width:2; }
+    .thin { fill:none; stroke:currentColor; stroke-width:1; stroke-dasharray:3 4; opacity:.45; }
+    .arc { fill:none; stroke:currentColor; stroke-width:1.2; opacity:.7; }
+    .dot { fill:currentColor; }
+    .lbl { fill:currentColor; font:600 13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .sub { fill:currentColor; font:12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; opacity:.72; }
+  </style>
+<ellipse class="ell" cx="300" cy="190" rx="165" ry="110"/>
+<line class="thin" x1="105" y1="190" x2="505" y2="190"/>
+<line class="thick" x1="263.9" y1="297.3" x2="460.6" y2="164.7"/>
+<path class="arc" d="M487.0,190.0 A64,64 0 0 0 476.0,154.2"/>
+<text class="lbl" x="497.0" y="176.1">α</text>
+<circle class="dot" cx="460.6" cy="164.7" r="3.6"/>
+<text class="lbl" x="472.6" y="158.7" text-anchor="start">A</text>
+<circle class="dot" cx="263.9" cy="297.3" r="3.6"/>
+<text class="lbl" x="247.9" y="305.3" text-anchor="start">B</text>
+<circle class="dot" cx="423.0" cy="190.0" r="3.6"/>
+<text class="lbl" x="417.0" y="214.0" text-anchor="start">F</text>
+<text class="lbl" x="447.8" y="197.3">r₁</text>
+<text class="lbl" x="313.4" y="233.7">r₂</text>
+<text class="sub" x="24" y="378">过焦点的弦与长轴成 α 角，两段长度为</text>
+<text class="sub" x="24" y="400">r₁ = l/(1 + e·cos α)，r₂ = l/(1 − e·cos α)。</text>
+<text class="sub" x="24" y="420">倒数和恒为 2/l——因为 1/r 是 cos α 的一次函数。</text>
+</svg>
