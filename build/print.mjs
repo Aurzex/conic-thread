@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
-const src = 'file://' + path.join(ROOT, '.preview.html');
+const src = 'file://' + path.join(__dirname, 'book.html');
 const out = path.join(ROOT, '圆锥曲线教程.pdf');
 
 const browser = await puppeteer.launch({
@@ -31,6 +31,7 @@ await page.pdf({
   timeout: 900000,
   format: 'A4',
   printBackground: true,
+  outline: true,
   displayHeaderFooter: true,
   headerTemplate: '<div></div>',
   footerTemplate: `<div style="width:100%;font-size:7pt;color:#999;

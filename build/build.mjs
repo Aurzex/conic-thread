@@ -90,7 +90,20 @@ for (const f of files) {
   parts.push(`<section class="doc" data-src="${f}">\n${html}\n</section>`);
 }
 
-const tocHtml = toc.map(t => `<li class="lvl${t.level}">${escapeHtml(t.text)}</li>`).join('\n');
+// 目录页码：由 tools/toc_pages.py 根据上一遍 PDF 生成；没有就留空
+let tocPages = {};
+const tocPagesPath = path.join(__dirname, 'toc-pages.json');
+if (fs.existsSync(tocPagesPath)) {
+  try { tocPages = JSON.parse(fs.readFileSync(tocPagesPath, 'utf8')); } catch (e) { console.warn('目录页码读取失败:', e.message); }
+}
+fs.writeFileSync(path.join(__dirname, 'toc.json'), JSON.stringify(toc, null, 2), 'utf8');
+const tocHtml = toc.map(t => {
+  const pg = tocPages[t.text];
+  const kind = /^第.+篇/.test(t.text) ? 'part' : /^附录/.test(t.text) ? 'app' : /^导论$/.test(t.text) ? 'front' : 'chap';
+  const id = 'h-' + Buffer.from(t.text).toString('hex').slice(0, 16);
+  const label = `<span class="tt">${escapeHtml(t.text)}</span><span class="dots"></span>${pg ? `<span class="pg">${pg}</span>` : ''}`;
+  return `<li class="lvl${t.level} ${kind}"><a class="tl" href="#${id}">${label}</a></li>`;
+}).join('\n');
 
 // ---------- 拼装 ----------
 const html = `<!DOCTYPE html>
@@ -130,7 +143,14 @@ const html = `<!DOCTYPE html>
   .toc { page-break-after: always; }
   .toc h1 { border: none; }
   .toc ul { list-style: none; padding: 0; margin: 0; font-size: 9pt; line-height: 1.6; }
-  .toc li { padding: 0; }
+  .toc li { padding: 0; display: flex; align-items: baseline; }
+  .toc li a.tl { display: flex; flex: 1 1 auto; align-items: baseline; color: inherit; text-decoration: none; }
+  .toc li .tt { flex: 0 1 auto; }
+  .toc li .dots { flex: 1 1 auto; border-bottom: 1px dotted #c8c8c8; margin: 0 1.2mm 1.1mm; min-width: 4mm; }
+  .toc li .pg { flex: 0 0 auto; color: var(--dim); font-variant-numeric: tabular-nums; }
+  .toc li.part { font-weight: 700; font-size: 9.6pt; margin-top: 2.2mm; }
+  .toc li.front { font-weight: 700; font-size: 9.6pt; }
+  .toc li.chap .tt, .toc li.app .tt { padding-left: 5mm; }
   .katex { font-size: 1.0em; }
   .katex-display { margin: 0.8mm 0; }
 </style>
@@ -158,7 +178,7 @@ let htmlFinal = html.replace(/src="(figures\/[^"]+\.svg)"/g, (m, rel) => {
 const inlined = (htmlFinal.match(/data:image\/svg\+xml/g) || []).length;
 console.log('内联图片:', inlined, '张');
 
-const outHtml = path.join(ROOT, '.preview.html');
+const outHtml = path.join(__dirname, 'book.html');
 fs.writeFileSync(outHtml, htmlFinal, 'utf8');
 console.log('HTML 已生成:', outHtml, `(${(htmlFinal.length/1024/1024).toFixed(1)} MB)`);
 console.log('章节文件:', files.length, '个');

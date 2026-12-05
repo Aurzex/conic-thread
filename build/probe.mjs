@@ -5,7 +5,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const browser = await puppeteer.launch({ args:['--no-sandbox','--allow-file-access-from-files'] });
 const page = await browser.newPage();
-await page.goto('file://' + path.join(ROOT, '.preview.html'), { waitUntil:'networkidle0', timeout:120000 });
+await page.goto('file://' + path.join(__dirname, 'book.html'), { waitUntil:'networkidle0', timeout:120000 });
 const info = await page.evaluate(() => {
   const imgs = [...document.querySelectorAll('img')];
   return imgs.map((im,i) => {
