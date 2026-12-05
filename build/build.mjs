@@ -12,6 +12,7 @@ const ROOT = path.resolve(__dirname, '..');
 const files = fs.readdirSync(ROOT)
   .filter(f => f.endsWith('.md'))
   .filter(f => !/^(01-|02-|9)/.test(f))       // 排除设计文档、校验记录、归档
+  .filter(f => f !== 'README.md')              // README 不放进书里
   .sort();                                     // 00 < 09 < 10… < 5x
 
 // ---------- 数学公式插件 ----------
