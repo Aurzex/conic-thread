@@ -9,6 +9,7 @@ const src = 'file://' + path.join(__dirname, 'book.html');
 const out = path.join(ROOT, '圆锥曲线教程.pdf');
 
 const browser = await puppeteer.launch({
+  timeout: 180000,
   protocolTimeout: 900000,
   args: ['--no-sandbox', '--disable-dev-shm-usage', '--allow-file-access-from-files',
          '--disable-gpu', '--font-render-hinting=none'],
