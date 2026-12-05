@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 430" width="600" height="430" role="img" aria-label="五类问题乘五种问法的分布表：15 格有结论，9 格待填，1 格结构性为空">
+  <style>
+    .grid { fill:none; stroke:currentColor; stroke-width:1; }
+    .filled { fill:#d9d9d9; }
+    .lbl { fill:currentColor; font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    .small { fill:currentColor; font:12px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; opacity:.7; }
+    .x { stroke:currentColor; stroke-width:1; opacity:.45; }
+    .axis { fill:currentColor; font:13px/1.2 system-ui,-apple-system,"Segoe UI",sans-serif; opacity:.8; }
+  </style>
+  <g transform="translate(96,56)">
+    <!-- 15 filled cells -->
+    <rect class="filled" x="0" y="0" width="92" height="58"/>
+    <rect class="filled" x="92" y="0" width="92" height="58"/>
+    <rect class="filled" x="276" y="0" width="92" height="58"/>
+    <rect class="filled" x="368" y="0" width="92" height="58"/>
+
+    <rect class="filled" x="0" y="58" width="92" height="58"/>
+    <rect class="filled" x="92" y="58" width="92" height="58"/>
+
+    <rect class="filled" x="0" y="116" width="92" height="58"/>
+    <rect class="filled" x="184" y="116" width="92" height="58"/>
+    <rect class="filled" x="368" y="116" width="92" height="58"/>
+
+    <rect class="filled" x="92" y="174" width="92" height="58"/>
+    <rect class="filled" x="184" y="174" width="92" height="58"/>
+    <rect class="filled" x="276" y="174" width="92" height="58"/>
+    <rect class="filled" x="368" y="174" width="92" height="58"/>
+
+    <rect class="filled" x="0" y="232" width="92" height="58"/>
+    <rect class="filled" x="92" y="232" width="92" height="58"/>
+
+    <!-- grid -->
+    <g class="grid">
+      <rect x="0" y="0" width="460" height="290"/>
+      <line x1="92" y1="0" x2="92" y2="290"/>
+      <line x1="184" y1="0" x2="184" y2="290"/>
+      <line x1="276" y1="0" x2="276" y2="290"/>
+      <line x1="368" y1="0" x2="368" y2="290"/>
+      <line x1="0" y1="58" x2="460" y2="58"/>
+      <line x1="0" y1="116" x2="460" y2="116"/>
+      <line x1="0" y1="174" x2="460" y2="174"/>
+      <line x1="0" y1="232" x2="460" y2="232"/>
+    </g>
+    <!-- structural empty cell ③ × 定点定线 -->
+    <line class="x" x1="92" y1="116" x2="184" y2="174"/>
+    <line class="x" x1="184" y1="116" x2="92" y2="174"/>
+    <!-- row labels -->
+    <text class="lbl" x="-10" y="36" text-anchor="end">① 中点</text>
+    <text class="lbl" x="-10" y="94" text-anchor="end">② 张角</text>
+    <text class="lbl" x="-10" y="152" text-anchor="end">③ 焦点</text>
+    <text class="lbl" x="-10" y="210" text-anchor="end">④ 极线</text>
+    <text class="lbl" x="-10" y="268" text-anchor="end">⑤ 对合</text>
+    <!-- column labels -->
+    <text class="axis" x="46" y="-14" text-anchor="middle">定值</text>
+    <text class="axis" x="138" y="-14" text-anchor="middle">定点定线</text>
+    <text class="axis" x="230" y="-14" text-anchor="middle">最值范围</text>
+    <text class="axis" x="322" y="-14" text-anchor="middle">存在性</text>
+    <text class="axis" x="414" y="-14" text-anchor="middle">轨迹</text>
+  </g>
+  <g transform="translate(96,380)">
+    <rect class="filled" x="0" y="0" width="18" height="12" stroke="currentColor" stroke-width="1"/>
+    <text class="small" x="26" y="11">有结论（15）</text>
+    <rect x="128" y="0" width="18" height="12" fill="none" stroke="currentColor" stroke-width="1"/>
+    <text class="small" x="154" y="11">待填（9）</text>
+    <line class="x" x1="255" y1="0" x2="273" y2="12"/>
+    <line class="x" x1="273" y1="0" x2="255" y2="12"/>
+    <text class="small" x="281" y="11">结构性为空（1）</text>
+  </g>
+</svg>
