@@ -45,10 +45,9 @@
   <text class="sub" x="360" y="264" text-anchor="middle">0 &lt; e &lt; 1</text>
 
   <!-- parabola -->
-  <path class="ink" d="M 492 112 Q 534 108 604 62"/>
-  <path class="ink" d="M 492 112 Q 534 116 604 162"/>
+  <path class="ink" d="M 604 38.7 Q 492 75.3 492 112 Q 492 148.7 604 185.3"/>
   <circle cx="492" cy="112" r="2.6" fill="currentColor"/>
-  <circle cx="530" cy="112" r="2.2" fill="currentColor"/>
+  <circle cx="504" cy="112" r="2.2" fill="currentColor"/>
   <text class="lbl" x="530" y="248" text-anchor="middle">&#25243;&#29289;&#32447;</text>
   <text class="sub" x="530" y="264" text-anchor="middle">e = 1</text>
 
