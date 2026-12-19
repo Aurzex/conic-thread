@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 430" width="720" height="430" role="img" aria-label="过椭圆外一点作两条切线：切点弦是极线，夹角由两切线斜率决定">
+  <style>
+  .ink { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .thick { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+  .ln { fill:none; stroke:currentColor; stroke-width:1.3; opacity:.8; }
+  .dash { fill:none; stroke:currentColor; stroke-width:1.2; stroke-dasharray:6 5; opacity:.55; }
+  .thin { fill:none; stroke:currentColor; stroke-width:1; stroke-dasharray:2.5 4; opacity:.4; }
+  .dot { fill:currentColor; }
+  .lbl { fill:currentColor; font:600 14px/1.3 system-ui,-apple-system,"Noto Sans CJK SC","Segoe UI",sans-serif; }
+  .lbl-s { fill:currentColor; font:600 13px/1.3 system-ui,-apple-system,"Noto Sans CJK SC","Segoe UI",sans-serif; }
+  .sub { fill:currentColor; font:12px/1.4 system-ui,-apple-system,"Noto Sans CJK SC","Segoe UI",sans-serif; opacity:.72; }
+  .eq { fill:currentColor; font:italic 14px/1.3 Georgia,"Times New Roman",serif; opacity:.88; }
+  .box { fill:none; stroke:currentColor; stroke-width:1.4; rx:8; }
+  .num { fill:currentColor; opacity:.55; font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif; }
+</style>
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor" opacity=".7"/></marker></defs>
+<line class="thin" x1="115" y1="220" x2="485" y2="220"/><line class="thin" x1="300" y1="105" x2="300" y2="335"/><ellipse class="ink" cx="300" cy="220" rx="150" ry="95"/><line class="dash" x1="257.68" y1="128.86" x2="444.11" y2="246.37"/><line class="thick" x1="520" y1="80" x2="257.68" y2="128.86"/><line class="thick" x1="520" y1="80" x2="444.11" y2="246.37"/><path class="ln" d="M 462.98 90.62 A 58 58 0 0 1 495.93 132.77"/><circle class="dot" cx="520" cy="80" r="3.6"/><circle class="dot" cx="257.68" cy="128.86" r="3.2"/><circle class="dot" cx="444.11" cy="246.37" r="3.2"/><circle class="dot" cx="300" cy="220" r="2.6"/><text class="lbl" x="528.0" y="72.0" text-anchor="start">P</text><text class="lbl-s" x="265.7" y="143.9" text-anchor="start">A</text><text class="lbl-s" x="434.1" y="238.4" text-anchor="end">B</text><text class="eq" x="293.0" y="237.0" text-anchor="start">O</text><text class="eq" x="466.0" y="132.0" text-anchor="start">θ</text><text class="sub" x="40.0" y="374.0" text-anchor="start">过 P 作椭圆的两条切线，切点为 A、B；切点弦 AB 是 P 的极线。</text><text class="sub" x="40.0" y="396.0" text-anchor="start">两条切线的斜率 k₁、k₂ 满足同一个二次方程，夹角 θ 由它直接读出。</text>
+</svg>

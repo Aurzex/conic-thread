@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="700" height="440" role="img" aria-label="椭圆的一条弦由两个数 s、q 决定">
+  <style>
+  .ink { fill:none; stroke:currentColor; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  .thick { fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; }
+  .ln { fill:none; stroke:currentColor; stroke-width:1.3; opacity:.8; }
+  .dash { fill:none; stroke:currentColor; stroke-width:1.2; stroke-dasharray:6 5; opacity:.55; }
+  .thin { fill:none; stroke:currentColor; stroke-width:1; stroke-dasharray:2.5 4; opacity:.4; }
+  .dot { fill:currentColor; }
+  .lbl { fill:currentColor; font:600 14px/1.3 system-ui,-apple-system,"Noto Sans CJK SC","Segoe UI",sans-serif; }
+  .lbl-s { fill:currentColor; font:600 13px/1.3 system-ui,-apple-system,"Noto Sans CJK SC","Segoe UI",sans-serif; }
+  .sub { fill:currentColor; font:12px/1.4 system-ui,-apple-system,"Noto Sans CJK SC","Segoe UI",sans-serif; opacity:.72; }
+  .eq { fill:currentColor; font:italic 14px/1.3 Georgia,"Times New Roman",serif; opacity:.88; }
+  .box { fill:none; stroke:currentColor; stroke-width:1.4; rx:8; }
+  .num { fill:currentColor; opacity:.55; font:600 12px/1 system-ui,-apple-system,"Segoe UI",sans-serif; }
+</style>
+  <defs><marker id="ar" markerWidth="9" markerHeight="9" refX="7" refY="3" orient="auto"><path d="M0,0 L7,3 L0,6 z" fill="currentColor" opacity=".7"/></marker></defs>
+<line class="thin" x1="125" y1="210" x2="535" y2="210"/><line class="thin" x1="330" y1="85" x2="330" y2="335"/><ellipse class="ink" cx="330" cy="210" rx="170" ry="105"/><line class="thick" x1="234.09" y1="123.31" x2="496.25" y2="188.07"/><circle class="dot" cx="234.09" cy="123.31" r="3.5"/><circle class="dot" cx="496.25" cy="188.07" r="3.5"/><circle class="dot" cx="330" cy="210" r="2.6"/><text class="eq" x="323.0" y="227.0" text-anchor="start">O</text><text class="lbl-s" x="226.1" y="114.3" text-anchor="end">A(t₁)</text><text class="lbl-s" x="504.3" y="181.1" text-anchor="start">B(t₂)</text><text class="eq" x="40.0" y="374.0" text-anchor="start">(1 − q)·X + s·Y = 1 + q</text><text class="sub" x="40.0" y="394.0" text-anchor="start">X = x / a，Y = y / b</text><text class="sub" x="40.0" y="420.0" text-anchor="start">一条弦由 s、q 两个数决定；把直线与椭圆联立，端点就是两个根。</text>
+</svg>
