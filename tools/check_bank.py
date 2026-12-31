@@ -11,7 +11,7 @@ def main():
     if not os.path.isdir(BANK):
         print('题库目录尚未建立：题库/')
         return 1 if args.require else 0
-    required = ['README.md', '00-总索引.md', '90-覆盖审计.md', '91-排除清单.md', '04-全量题录/README.md']
+    required = ['README.md', '00-总索引.md', '90-覆盖审计.md', '91-排除清单.md', '04-全量题录/README.md', '05-高三考试题汇总/README.md', '05-高三考试题汇总/00-索引.md']
     errs = []
     for f in required:
         if not os.path.exists(os.path.join(BANK, f)):
@@ -19,13 +19,29 @@ def main():
     # 精编题定义（## Q-...）
     full = set()
     for path in glob.glob(os.path.join(BANK, '**', '*.md'), recursive=True):
-        if '04-全量题录' in path or os.path.basename(path) in ('00-总索引.md','README.md'):
+        if '04-全量题录' in path or '05-高三考试题汇总' in path or os.path.basename(path) in ('00-总索引.md','README.md'):
             continue
         for m in re.finditer(r'(?m)^##\s+(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)', open(path, encoding='utf-8').read()):
             if m.group(1) in full:
                 errs.append(f'精编题号重复: {m.group(1)}')
             full.add(m.group(1))
+    # 考试题（05 目录下的完整题面）
+    exam = set(); exam_rows = 0
+    for path in sorted(glob.glob(os.path.join(BANK, '05-高三考试题汇总', '0[1-9]-*.md'))):
+        found = re.findall(r'(?m)^##\s+(Q-EX-[A-Za-z0-9-]+)', open(path, encoding='utf-8').read())
+        exam_rows += len(found)
+        if len(found) != len(set(found)):
+            errs.append(f'{os.path.basename(path)} 考试题题号重复')
+        exam |= set(found)
+    exam_idx = os.path.join(BANK, '05-高三考试题汇总', '00-索引.md')
+    if os.path.exists(exam_idx):
+        eids = re.findall(r'(?m)^\|\s*(Q-EX-[A-Za-z0-9-]+)\s*\|', open(exam_idx, encoding='utf-8').read())
+        if len(eids) != len(set(eids)):
+            errs.append('考试题索引题号重复')
+        if set(eids) != exam:
+            errs.append(f'考试题索引与题面文件不一致: 多 {sorted(set(eids)-exam)} 少 {sorted(exam-set(eids))}')
     # 全量题录行
+
     cat = set(); cat_rows = 0
     for path in sorted(glob.glob(os.path.join(BANK, '04-全量题录', '0*.md'))):
         ids = re.findall(r'(?m)^\|\s*(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)\s*\|', open(path, encoding='utf-8').read())
@@ -51,14 +67,14 @@ def main():
         valid = set(re.findall(r'\bM\d{2}\b', open(catfile, encoding='utf-8').read()))
     if valid:
         used = set()
-        for path in [idx] + sorted(glob.glob(os.path.join(BANK, '04-全量题录', '0*.md'))):
+        for path in [idx, exam_idx] + sorted(glob.glob(os.path.join(BANK, '04-全量题录', '0*.md'))):
             if os.path.exists(path):
                 used |= set(re.findall(r'\bM\d{2}\b', open(path, encoding='utf-8').read()))
         bad = used - valid
         if bad: errs.append('题号索引出现未知方法编号: ' + ', '.join(sorted(bad)))
-    total = len(full | cat)
+    total = len(full | cat | exam)
     overlap = len(full & cat)
-    print(f'题库检查：精编 {len(full)} 道 + 题录行 {cat_rows} 行（新增题录 {len(cat-full)} 道，重合 {overlap} 道）= 唯一题号 {total} 道；方法目录 {len(valid)} 个 M 编号')
+    print(f'题库检查：精编 {len(full)} 道 + 题录行 {cat_rows} 行（新增 {len(cat-full)} 道，重合 {overlap} 道）+ 考试题 {exam_rows} 道 = 唯一题号 {total} 道；方法目录 {len(valid)} 个 M 编号')
     if errs:
         for e in errs: print('  -', e)
         return 1
