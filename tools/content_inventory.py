@@ -21,25 +21,28 @@ def analyze(path):
     cn = len(re.findall(r'[\u4e00-\u9fff]', s))
     tags = re.findall(r'\\tag\{([^}]+)\}', s)
     nums = re.findall(r'^\*\*(定理|推论|结论|性质|定义)\s*([^*\n]*)', s, re.M)
-    examples = re.findall(r'^###\s*例\s*([^\n（(]+)', s, re.M)
+    examples = re.findall(r'^(?:###\s*例\s*|:::\s*example\s+[^\n]*?例\s*)([^\n（(]+)', s, re.M)
     headings = []
     for line in s.splitlines():
         m = re.match(r'^(#{1,4})\s+(.*)$', line)
         if m:
             headings.append({'level': len(m.group(1)), 'text': m.group(2).strip()})
-    # 习题编号：按 ## 习题 后 A/B/C 组
+    # 习题编号：所有 ## 习题 段后的 A/B/C 组
     ex_counts = {}
     ex_nums = []
-    m = re.search(r'(?m)^## 习题\s*$', s)
-    if m:
-        body = s[m.end():]
-        body = re.split(r'(?m)^## ', body)[0]
-        parts = re.split(r'(?m)^### ([ABC]) 组\s*$', body)
-        for i in range(1, len(parts) - 1, 2):
-            g, b = parts[i], parts[i + 1]
-            ids = re.findall(r'(?m)^(\d+\.\d+(?:\.\d+)?)(?=[\s（(])', b)
-            ex_counts[g] = len(ids)
-            ex_nums += [f'{g}:{x}' for x in ids]
+    in_hw = False; group = None
+    for line in s.splitlines():
+        if line.startswith('## '):
+            in_hw = line.strip().startswith('## 习题'); group = None; continue
+        if line.startswith('### '):
+            mm = re.match(r'^###\s+([ABC])\s*组', line)
+            if in_hw and mm: group = mm.group(1)
+            continue
+        if in_hw and group:
+            mm = re.match(r'^(\d+\.\d+(?:\.\d+)?)(?=[\s（(])', line)
+            if mm:
+                x = mm.group(1); ex_counts[group] = ex_counts.get(group, 0) + 1
+                ex_nums.append(f'{group}:{x}')
     figs = re.findall(r'figures/[^)\s]+', s)
     return {
         'chars': len(s),

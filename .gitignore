@@ -19,3 +19,5 @@ __pycache__/
 样例/_preview/
 build/refscan_tmp/
 build/refprev_tmp/
+
+_migrate/

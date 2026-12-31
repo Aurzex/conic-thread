@@ -48,7 +48,7 @@ def main():
             sections.add(m.group(1))
         for m in re.finditer(r"\*\*(定理|定义|推论|引理)\s*(\d+(?:\.\d+)+)", text):
             thms.add(f"{m.group(1)} {m.group(2)}")
-        for m in re.finditer(r"^#{2,4}[^\n]*?例\s*(\d+(?:\.\d+)+)", text, re.M):
+        for m in re.finditer(r"^(?:#{2,4}[^\n]*?|:::\s*example\s+[^\n]*?)例\s*(\d+(?:\.\d+)+)", text, re.M):
             examples.add(m.group(1))
         for m in re.finditer(r"\\tag\{([^}]+)\}", text):
             tags[m.group(1)] += 1

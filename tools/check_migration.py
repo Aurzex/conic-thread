@@ -47,6 +47,8 @@ def main():
     for f in sorted(old_files - mapped_old):
         errs.append(f'旧文件未映射: {f}')
     for e in entries:
+        if e.get('status') != 'done':
+            continue
         for dest in e.get('targets', []):
             if not os.path.exists(os.path.join(ROOT, dest)):
                 errs.append(f'{e.get("old_file")} 的目标不存在: {dest}')
