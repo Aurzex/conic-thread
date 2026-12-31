@@ -75,7 +75,7 @@
         "31-第二篇-4-变换与参数方法.md",
         "32-第二篇-5-中点与方向方法.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "29-第二篇导语.md",
@@ -89,7 +89,7 @@
       "targets": [
         "32-第二篇-5-中点与方向方法.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "31-第二篇-5-张角.md",
@@ -98,28 +98,28 @@
         "41-第三篇-11-定点定值轨迹.md",
         "42-第三篇-12-最值范围存在性.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "32-第二篇-6-焦点.md",
       "targets": [
         "34-第二篇-7-焦点与度量.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "33-第二篇-7-极线.md",
       "targets": [
         "35-第二篇-8-切线极线与对偶.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "34-第二篇-8-对合.md",
       "targets": [
         "36-第二篇-9-对合与射影.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "35-第二篇-9-边界.md",
@@ -128,7 +128,7 @@
         "40-第三篇-10-入口地图.md",
         "63-附录D-失效条件与反例.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "39-第三篇导语.md",
@@ -144,7 +144,7 @@
         "41-第三篇-11-定点定值轨迹.md",
         "42-第三篇-12-最值范围存在性.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "41-第三篇-11-共焦点.md",
@@ -153,7 +153,7 @@
         "41-第三篇-11-定点定值轨迹.md",
         "42-第三篇-12-最值范围存在性.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "42-第三篇-12-对偶.md",
@@ -162,14 +162,14 @@
         "36-第二篇-9-对合与射影.md",
         "50-第四篇-14-证明工具箱.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "43-第三篇-13-一题多解.md",
       "targets": [
         "43-第三篇-13-一题多解与决策.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "44-第三篇-14-方法总装.md",
@@ -181,7 +181,7 @@
         "60-附录A-速查表.md",
         "65-附录F-方法题库索引.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "49-第四篇导语.md",
@@ -195,70 +195,70 @@
       "targets": [
         "50-第四篇-14-证明工具箱.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "51-第四篇-16-命题背景.md",
       "targets": [
         "51-第四篇-15-命题背景.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "60-附录A-速查.md",
       "targets": [
         "60-附录A-速查表.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "61-附录B-符号表.md",
       "targets": [
         "61-附录B-符号与方法目录.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "62-附录C-射影结构.md",
       "targets": [
         "62-附录C-射影结构.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "63-附录D-失效条件.md",
       "targets": [
         "63-附录D-失效条件与反例.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "64-附录E-A组答案.md",
       "targets": [
         "64-附录E-习题答案.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "65-附录F-B组答案.md",
       "targets": [
         "64-附录E-习题答案.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "66-附录G-C组答案.md",
       "targets": [
         "64-附录E-习题答案.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     },
     {
       "old_file": "67-附录H-题库方法索引.md",
       "targets": [
         "65-附录F-方法题库索引.md"
       ],
-      "status": "pending"
+      "status": "in_progress"
     }
   ]
 }
