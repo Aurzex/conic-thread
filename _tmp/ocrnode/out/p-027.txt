@@ -1,0 +1,37 @@
+中 本 学 新 末 系 - 园 国 国 图 国光 加
+证 明 《1) 设 直线 AB 的 倾 全 角 为 9. 则 |AB| 一 65 所 以
+二 到 Psing .|AB| 一 包
+Saoum= 志 |OFIIABlsin gp 1ABI 一 5
+(2) 由 (可 得
+Siom_ 忆
+TAB[ 一 下
+(3) 设 寺 线 AB 的 倾 儿 角 为 8. 则 Sawe 一 去 PC1AB|sin 所 ,所 以
+ee 一刀 1ABlsinrg= 记 -26 sinzo= 忆
+T 锚 二 二 轩 sin 迷 全
+Sa -外
+训 1AB[ 2
+村 二 1. .22 .26 一 2
+(CDSemwaa= 去 |AB1(IAA 十 1BBD 一 译 |4B1IABI- 二 5
+全 设 |AFI 一 m,|1BF| 一 六 , 则
+Sapw 一 二 sin b,Samo = 二 sin 和
+因为
+Sum 一 卫 [2ri(1 一 cos 9][24(1+eos 0] 一 iasintb，
+所 以 Shum 一 4Saraa Sanww ,从 而 得 证 .
+1.3.6 “平分 线 问题
+如 图 1. 3-7, 在 抛物 线 ?一 2pz(p> 0) 的 特征 直角 梯形 ABBA 中 ,M 为 AB 的 中 点 , 记
+扫 物 线 的 准 线 与 工 轴 的 交点 为 下 , 则 ; 区
+(1D 线 段 4 下 平分 人 EFA; 4 [7
+(2) 线 及 Bi 下 平分 人 BEFB; EC
+(3) 线 有 AM 平分 人 AIAF; 下 愉 、
+(全 线段 BM 平 分 一 Bi BF;
+《5) 线 肛 BF 平分 /人 AEB_ 图 13-7
+证 明 《1 由 抛物 线 定义 知 1AA, | 一 |AF| ,所 以 <AAE= CAFA，
+而 Ah,NEF, 所 以 LAAIE= CAIFE, 故 LAFA,= 人 AIFE, 即 线 段 Ai 平分 人 EFA.
+《2 同 (1) 可 证 线段 Bi 下 平分 CEFB.
+因为 AFL 上 BF, 所 以 |PM| = 去 |AiBi| 一 |AiM|. 由 拖 物 线 定义 知 LAAi| 一 1AF| , 故
+RtAAA,ME2RIAAFM, 得 CAIAM= FAM, 即 线段 AM 平分 AAAF.
+《 旬 同 (3) 可 证 线段 BM 平分 全 B,BF.
+温 霸 提示 “这 里 的 直线 AM,BM 还 有 一 个 重要 的 “身份 ", 即 AM 是 抽 物 线 在 点 内 处 的 茹
+线 ,BM 是 抛物 线 在 点 且 处 的 切线 .
+加
+国 alssis 王

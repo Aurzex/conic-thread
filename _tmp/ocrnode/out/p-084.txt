@@ -1,0 +1,35 @@
+高 中 此 学 而 体 系 因 国 交 网 因 区 国
+unZRmO- 吉 = >.
+故 选 A.
+训 评 “ 莫 让 代数 运 和 并 档 住 了 几何 视野 ,我 们 要 坚守 因 锥 曲线 问题 的 几何 现 , 园 锥 晤 和
+的 定 又 方法 往往 是 与 拉面 几何 知识 结合 在 一 起 的 , 如 果 定义 与 几何 共 兽 ,更 能 发 衬 其 特 和
+能 ,几何 法 也 是 直 现 起 象 核心 吉 养 训练 的 重要 载体
+例 2 如 图 3. 3-2, 过 抛物 线 ?一 2pz(p>0) 的 焦点 下 的 直线 与 抛物 线 1 个
+相交 于 M,N 两 点 ,从 点 M,N 向 准 线 ! 作 垂 线 , 垂 足 分 别 为 Mi ,Ni- “7
+《I) 证 明 :PM PN [YA
+《者 记 APMM ,AFM Ni ,AFNN 的 面积 分 别 为 5 ,SS,, 试 刊 “| 2
+断 导 一 4S,S, 是 否 成 立 , 并 证 明 你 的 结论 . ]
+证 明 〈I) 由 抛物 线 的 定义 得
+MEFI=IMM TNFEI=INN 0
+所 以
+LAMFM AMMF,ANFNI 一 ANNIR.
+设 准 线 :与 工 轴 的 交点 为 Pi ,因为 MM ANNI NFP， ,所 以
+LARPM = AMMIEF,LPFNI-ANNIF.
+又 因为 CPPM 十 CMPMI 十 人 FiPNI 十 人 NIPN 一 180", 即
+2LREFM 二 2LRPNI 一 180"，
+所 以
+CRRM 十 人 PN 一 907
+故 FM LFNL
+《IDS8 一 4S,S; 成 立
+设 直线 MN 的 倾斜 角 为 ,|MF| 一 m,|NF| 一 =, 则 由 拓 物 线 的 定义 得
+_ IMM=IMEI=m ,INNII=INEFI 一 =
+[ 画 为 MMNNNRPE ,所 以
+LFMM = ZEFNN 一 ra
+于 是
+SisinoS= 二 sin(v-o=iisinw
+在 AFMM 和 AFNN, 中 ,由 余弦 定理 可 得
+1PM | 一 24 一 24eos e 一 24G1 一 ooso)，
+1PNi ?一 2 到 十 28cos 一 28(1 十 cos
+由 ( 工 ) 的 结论 得
+本
+国 jalss 王

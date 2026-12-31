@@ -21,7 +21,7 @@ def main():
     ids = []
     if os.path.exists(idx):
         s = open(idx, encoding='utf-8').read()
-        ids = re.findall(r'\bQ-[A-Z0-9]+-[A-Z0-9-]+', s)
+        ids = re.findall(r'(?m)^\|\s*(Q-[A-Z0-9]+-[A-Z0-9-]+)\s*\|', s)
         dup = {x for x in ids if ids.count(x) > 1}
         if dup: errs.append('总索引题号重复: ' + ', '.join(sorted(dup)))
     # 检查方法目录中的 M 编号
