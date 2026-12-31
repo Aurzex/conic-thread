@@ -1,13 +1,24 @@
 # 插图
 
-几何图由 `tools/figures.mjs` 按方程计算坐标生成，不手描关键点。
+本书插图由 `tools/figures/` 下的代码生成，输出为 `figures/<id>.html` 片段（内联 SVG + KaTeX 标签 + 图注），构建时通过正文中的
 
-```bash
-node tools/figures.mjs                  # 重新生成 figures/*.svg
-rsvg-convert -w 900 figures/xxx.svg -o build/xxx.png   # 预览
+```
+::: figure <id>
+:::
 ```
 
-- 输出必须是 `figures/*.svg`，`build/build.mjs` 会把它内联进 PDF。
-- 沿用 `currentColor` 与现有 CSS 类，保证深浅色和打印都正常。
-- 图上只放字母、必要公式和一句说明；长解释写在正文。
-- 新增图先在这里生成、预览，再写进章节；未放入章节的原型图不计入 README 的“书中插图”数。
+内联进 `build/book.html`，再由 puppeteer 打印 PDF。颜色走 `build/book.css` 的 CSS 变量（forest-ink 主题），不在图中写死色值。
+
+- `tools/figures/engine.mjs`：图元、标签、`<figure>` 输出；
+- `tools/figures/sample-ch5.mjs`：第 5 章图 5-1～5-3；
+- `tools/figures/book-figs.mjs`：全书其余 15 张图（流程、压缩、σ 轴、Dandelin、折纸、对合三类型、弦参数、焦点弦、内切圆、极线、蒙日圆、两切线、调和分割、蝴蝶、uv 坐标）；
+- `python3 tools/check_figures.py --require-all-html`：检查引用、文件、图注/aria 与硬编码颜色。
+
+重建示例：
+
+```bash
+cd /home/aurzex/项目/圆锥曲线教程
+node tools/figures/sample-ch5.mjs
+node tools/figures/book-figs.mjs
+cd build && PUPPETEER_CACHE_DIR="$PWD/.puppeteer" node build.mjs
+```
