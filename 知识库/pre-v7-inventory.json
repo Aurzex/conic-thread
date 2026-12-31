@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-31T22:34:04",
+  "generated_at": "2026-12-31T22:24:30",
   "git_rev": "f07eaaf (tag: pre-v7)",
   "files": {
     "00-导论.md": {
-      "chars": 6915,
-      "cn_chars": 3369,
-      "lines": 250,
+      "chars": 7415,
+      "cn_chars": 3627,
+      "lines": 270,
       "display_math_blocks": 0,
       "formula_tags": [],
       "numbered_conclusions": [],
@@ -70,18 +70,26 @@
         },
         {
           "level": 2,
-          "text": "七、记号"
+          "text": "七、几条阅读路线"
         },
         {
           "level": 2,
-          "text": "八、章节结构"
+          "text": "八、记号"
+        },
+        {
+          "level": 2,
+          "text": "九、章节结构"
+        },
+        {
+          "level": 2,
+          "text": "十、动笔之前"
         }
       ]
     },
     "09-第一篇导语.md": {
-      "chars": 1043,
-      "cn_chars": 628,
-      "lines": 26,
+      "chars": 1403,
+      "cn_chars": 876,
+      "lines": 46,
       "display_math_blocks": 0,
       "formula_tags": [],
       "numbered_conclusions": [],
@@ -92,7 +100,7 @@
       "headings": [
         {
           "level": 1,
-          "text": "第一篇 基础与三定义"
+          "text": "第一篇 基础与工具"
         },
         {
           "level": 2,
@@ -105,13 +113,17 @@
         {
           "level": 2,
           "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
         }
       ]
     },
-    "10-第一篇-1.0-压缩.md": {
-      "chars": 11844,
-      "cn_chars": 3463,
-      "lines": 461,
+    "10-第一篇-1.0-放缩成圆.md": {
+      "chars": 11335,
+      "cn_chars": 3400,
+      "lines": 457,
       "display_math_blocks": 33,
       "formula_tags": [],
       "numbered_conclusions": [
@@ -167,7 +179,7 @@
       "headings": [
         {
           "level": 1,
-          "text": "1.0 压缩与第零定义"
+          "text": "1.0 放缩成圆：第零定义"
         },
         {
           "level": 2,
@@ -279,179 +291,303 @@
         }
       ]
     },
-    "11-第一篇-1.1-第一定义.md": {
-      "chars": 4290,
-      "cn_chars": 1104,
-      "lines": 167,
-      "display_math_blocks": 17,
+    "11-第一篇-1.1-转出来.md": {
+      "chars": 6949,
+      "cn_chars": 1930,
+      "lines": 273,
+      "display_math_blocks": 15,
       "formula_tags": [
-        "1.1",
-        "1.2"
+        "1",
+        "2"
       ],
       "numbered_conclusions": [
         {
-          "kind": "定义",
-          "rest": "1.1.1（椭圆的第一定义）"
+          "kind": "定理",
+          "rest": "1.1.1（Dandelin）"
         },
         {
-          "kind": "定义",
-          "rest": "1.1.2（双曲线的第一定义）"
+          "kind": "定理",
+          "rest": "1.1.2"
         }
       ],
       "examples": [
         "1.1.1",
         "1.1.2"
       ],
-      "exercise_counts": {},
-      "exercise_nums": [],
-      "figure_refs": [],
+      "exercise_counts": {
+        "A": 1,
+        "B": 4,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:1.1.1",
+        "B:1.1.2",
+        "B:1.1.3",
+        "B:1.1.4",
+        "B:1.1.5",
+        "C:1.1.6"
+      ],
+      "figure_refs": [
+        "figures/dandelin.svg"
+      ],
       "headings": [
         {
           "level": 1,
-          "text": "1.1 第一定义：距离和与距离差"
+          "text": "1.1 转出来：平面截圆锥"
         },
         {
           "level": 2,
-          "text": "1.1.1 椭圆的第一定义"
+          "text": "1.1.0 适用问题与使用位置"
         },
         {
           "level": 2,
-          "text": "1.1.2 双曲线的第一定义"
+          "text": "1.1.1 三条预备"
         },
         {
           "level": 2,
-          "text": "1.1.3 第一定义与抛物线"
+          "text": "1.1.2 两个球，一个定值"
+        },
+        {
+          "level": 3,
+          "text": "由 $\\alpha,\\theta,h$ 计算的步骤与随讲例"
         },
         {
           "level": 2,
-          "text": "1.1.4 例题与自检"
+          "text": "1.1.3 一条直线，一个定比"
+        },
+        {
+          "level": 2,
+          "text": "1.1.4 三种截线"
+        },
+        {
+          "level": 2,
+          "text": "1.1.5 与第零定义的对照"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 1.1.1（求离心率）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.1.2（离心率的单调性）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
         }
       ]
     },
-    "12-第一篇-1.2-第二定义.md": {
-      "chars": 4991,
-      "cn_chars": 1303,
-      "lines": 177,
-      "display_math_blocks": 19,
-      "formula_tags": [
-        "1.3",
-        "1.4"
-      ],
+    "12-第一篇-1.2-折出来.md": {
+      "chars": 4812,
+      "cn_chars": 1564,
+      "lines": 208,
+      "display_math_blocks": 10,
+      "formula_tags": [],
       "numbered_conclusions": [
         {
+          "kind": "定理",
+          "rest": "1.2.1"
+        },
+        {
           "kind": "定义",
-          "rest": "1.2.1（圆锥曲线的第二定义）"
+          "rest": "1.2.1"
+        },
+        {
+          "kind": "推论",
+          "rest": "1.2.1（椭圆的光学性质）"
         }
       ],
       "examples": [
         "1.2.1",
-        "1.2.2",
-        "1.2.3"
+        "1.2.2"
       ],
-      "exercise_counts": {},
-      "exercise_nums": [],
-      "figure_refs": [],
+      "exercise_counts": {
+        "A": 1,
+        "B": 3,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:1.2.1",
+        "B:1.2.2",
+        "B:1.2.3",
+        "B:1.2.4",
+        "C:1.2.5"
+      ],
+      "figure_refs": [
+        "figures/fold-ellipse.svg"
+      ],
       "headings": [
         {
           "level": 1,
-          "text": "1.2 第二定义：焦点—准线统一式"
+          "text": "1.2 折出来：折纸与切线"
         },
         {
           "level": 2,
-          "text": "1.2.1 第二定义与三种曲线"
+          "text": "1.2.0 适用问题与使用位置"
         },
         {
           "level": 2,
-          "text": "1.2.2 由第二定义推导标准方程"
+          "text": "1.2.1 折纸操作"
+        },
+        {
+          "level": 2,
+          "text": "1.2.2 折痕与椭圆相切"
         },
         {
           "level": 3,
-          "text": "椭圆（$0<e<1$）"
+          "text": "求折痕与切点的步骤及随讲例"
+        },
+        {
+          "level": 2,
+          "text": "1.2.3 包络：椭圆是折痕的包络"
+        },
+        {
+          "level": 2,
+          "text": "1.2.4 双曲线与抛物线的折法"
+        },
+        {
+          "level": 2,
+          "text": "1.2.5 折纸一次给出三样东西"
+        },
+        {
+          "level": 2,
+          "text": "例题"
         },
         {
           "level": 3,
-          "text": "双曲线（$e>1$）"
+          "text": "例 1.2.1（由折纸读出 $a,b,c,e$）`[基础]`"
         },
         {
           "level": 3,
-          "text": "抛物线（$e=1$）"
+          "text": "例 1.2.2（折痕与切点的关系）`[中档]`"
         },
         {
           "level": 2,
-          "text": "1.2.3 三种曲线的焦点、准线与离心率"
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
         },
         {
           "level": 2,
-          "text": "1.2.4 第一定义与第二定义的关系"
-        },
-        {
-          "level": 2,
-          "text": "1.2.5 例题与自检"
+          "text": "小结"
         }
       ]
     },
-    "13-第一篇-1.3-第三定义.md": {
-      "chars": 4746,
-      "cn_chars": 1024,
-      "lines": 139,
-      "display_math_blocks": 18,
-      "formula_tags": [
-        "1.5",
-        "1.6"
-      ],
+    "13-第一篇-1.3-切线族与包络.md": {
+      "chars": 2843,
+      "cn_chars": 861,
+      "lines": 151,
+      "display_math_blocks": 10,
+      "formula_tags": [],
       "numbered_conclusions": [
         {
           "kind": "定义",
-          "rest": "1.3.1（第三定义）"
-        },
-        {
-          "kind": "定理",
-          "rest": "1.3.1（逆命题）"
+          "rest": "1.3.1（包络）"
         }
       ],
       "examples": [
-        "1.3.1",
-        "1.3.2"
+        "1.3.1"
       ],
-      "exercise_counts": {},
-      "exercise_nums": [],
+      "exercise_counts": {
+        "A": 2,
+        "B": 1
+      },
+      "exercise_nums": [
+        "A:1.3.1",
+        "A:1.3.2",
+        "B:1.3.3"
+      ],
       "figure_refs": [],
       "headings": [
         {
           "level": 1,
-          "text": "1.3 第三定义：顶点弦斜率积"
+          "text": "1.3 切出来：切线族与包络"
         },
         {
           "level": 2,
-          "text": "1.3.1 第三定义"
+          "text": "1.3.0 适用问题与写法选择"
         },
         {
           "level": 2,
-          "text": "1.3.2 推导"
+          "text": "1.3.1 切线的三种写法"
+        },
+        {
+          "level": 3,
+          "text": "用切点写"
+        },
+        {
+          "level": 3,
+          "text": "用参数写"
+        },
+        {
+          "level": 3,
+          "text": "用斜率写"
         },
         {
           "level": 2,
-          "text": "1.3.3 逆命题：斜率积为定值的轨迹"
+          "text": "1.3.2 一族切线的包络"
         },
         {
           "level": 2,
-          "text": "1.3.4 推广：任意一对中心对称点"
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 1.3.1（用判别式求包络）`[中档]`"
         },
         {
           "level": 2,
-          "text": "1.3.5 适用边界与易错点"
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
         },
         {
           "level": 2,
-          "text": "1.3.6 例题与自检"
+          "text": "小结"
         }
       ]
     },
-    "14-第一篇-1.4-四定义与标准量.md": {
-      "chars": 14140,
-      "cn_chars": 3627,
-      "lines": 530,
-      "display_math_blocks": 41,
+    "14-第一篇-1.4-四定义.md": {
+      "chars": 7558,
+      "cn_chars": 1935,
+      "lines": 281,
+      "display_math_blocks": 19,
       "formula_tags": [],
       "numbered_conclusions": [],
       "examples": [
@@ -459,7 +595,7 @@
         "1.4.2",
         "1.4.3",
         "1.4.4",
-        "1.4.6"
+        "1.4.5"
       ],
       "exercise_counts": {
         "A": 3,
@@ -478,7 +614,7 @@
       "headings": [
         {
           "level": 1,
-          "text": "1.4 四定义、标准方程与标准量"
+          "text": "1.4 四个定义：$e$ 的四个名字"
         },
         {
           "level": 2,
@@ -518,7 +654,7 @@
         },
         {
           "level": 3,
-          "text": "例 1.4.6（对径点的斜率积）`[中档]`"
+          "text": "例 1.4.5（对径点的斜率积）`[中档]`"
         },
         {
           "level": 2,
@@ -535,26 +671,44 @@
         {
           "level": 3,
           "text": "C 组"
+        }
+      ]
+    },
+    "15-第一篇-1.5-标准量.md": {
+      "chars": 5713,
+      "cn_chars": 1395,
+      "lines": 245,
+      "display_math_blocks": 21,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.5 三种曲线的标准量与渐近线"
         },
         {
           "level": 2,
-          "text": "1.4.5 标准量速查"
+          "text": "1.5.0 使用位置"
         },
         {
           "level": 2,
-          "text": "1.4.6 标准方程与焦点位置"
+          "text": "1.5.1 标准方程与焦点位置"
         },
         {
           "level": 2,
-          "text": "1.4.7 范围、顶点与轴"
+          "text": "1.5.2 范围、顶点与轴"
         },
         {
           "level": 2,
-          "text": "1.4.8 焦半径的坐标式"
+          "text": "1.5.3 焦半径的坐标式"
         },
         {
           "level": 2,
-          "text": "1.4.9 渐近线"
+          "text": "1.5.4 渐近线"
         },
         {
           "level": 2,
@@ -562,7 +716,7 @@
         },
         {
           "level": 2,
-          "text": "1.4.10 小结"
+          "text": "1.5 小结"
         },
         {
           "level": 2,
@@ -582,203 +736,9 @@
         }
       ]
     },
-    "15-第一篇-1.5-截圆锥与折纸.md": {
-      "chars": 11982,
-      "cn_chars": 3575,
-      "lines": 487,
-      "display_math_blocks": 25,
-      "formula_tags": [
-        "1",
-        "2"
-      ],
-      "numbered_conclusions": [
-        {
-          "kind": "定理",
-          "rest": "1.5.1（Dandelin）"
-        },
-        {
-          "kind": "定理",
-          "rest": "1.5.2"
-        },
-        {
-          "kind": "定理",
-          "rest": "1.5.3"
-        },
-        {
-          "kind": "定义",
-          "rest": "1.5.1"
-        },
-        {
-          "kind": "推论",
-          "rest": "1.5.1（椭圆的光学性质）"
-        }
-      ],
-      "examples": [
-        "1.5.1",
-        "1.5.2",
-        "1.5.3",
-        "1.5.4"
-      ],
-      "exercise_counts": {
-        "A": 2,
-        "B": 7,
-        "C": 2
-      },
-      "exercise_nums": [
-        "A:1.1.1",
-        "B:1.1.2",
-        "B:1.1.3",
-        "B:1.1.4",
-        "B:1.1.5",
-        "C:1.1.6",
-        "A:1.2.1",
-        "B:1.2.2",
-        "B:1.2.3",
-        "B:1.2.4",
-        "C:1.2.5"
-      ],
-      "figure_refs": [
-        "figures/dandelin.svg",
-        "figures/fold-ellipse.svg"
-      ],
-      "headings": [
-        {
-          "level": 1,
-          "text": "1.5 截圆锥与折纸（几何来源，选读）"
-        },
-        {
-          "level": 2,
-          "text": "1.5.1 平面截圆锥（Dandelin 双球）"
-        },
-        {
-          "level": 2,
-          "text": "1.5.1.0 适用问题与使用位置"
-        },
-        {
-          "level": 2,
-          "text": "1.5.1.1 三条预备"
-        },
-        {
-          "level": 2,
-          "text": "1.5.1.2 两个球，一个定值"
-        },
-        {
-          "level": 3,
-          "text": "由 $\\alpha,\\theta,h$ 计算的步骤与随讲例"
-        },
-        {
-          "level": 2,
-          "text": "1.5.1.3 一条直线，一个定比"
-        },
-        {
-          "level": 2,
-          "text": "1.5.1.4 三种截线"
-        },
-        {
-          "level": 2,
-          "text": "1.5.1.5 与第零定义的对照"
-        },
-        {
-          "level": 2,
-          "text": "例题"
-        },
-        {
-          "level": 3,
-          "text": "例 1.5.1（求离心率）`[基础]`"
-        },
-        {
-          "level": 3,
-          "text": "例 1.5.2（离心率的单调性）`[中档]`"
-        },
-        {
-          "level": 2,
-          "text": "习题"
-        },
-        {
-          "level": 3,
-          "text": "A 组"
-        },
-        {
-          "level": 3,
-          "text": "B 组"
-        },
-        {
-          "level": 3,
-          "text": "C 组"
-        },
-        {
-          "level": 2,
-          "text": "小结"
-        },
-        {
-          "level": 2,
-          "text": "1.5.2 折纸与切线（折痕包络）"
-        },
-        {
-          "level": 2,
-          "text": "1.5.2.0 适用问题与使用位置"
-        },
-        {
-          "level": 2,
-          "text": "1.5.2.1 折纸操作"
-        },
-        {
-          "level": 2,
-          "text": "1.5.2.2 折痕与椭圆相切"
-        },
-        {
-          "level": 3,
-          "text": "求折痕与切点的步骤及随讲例"
-        },
-        {
-          "level": 2,
-          "text": "1.5.2.3 包络：椭圆是折痕的包络"
-        },
-        {
-          "level": 2,
-          "text": "1.5.2.4 双曲线与抛物线的折法"
-        },
-        {
-          "level": 2,
-          "text": "1.5.2.5 折纸一次给出三样东西"
-        },
-        {
-          "level": 2,
-          "text": "例题"
-        },
-        {
-          "level": 3,
-          "text": "例 1.5.3（由折纸读出 $a,b,c,e$）`[基础]`"
-        },
-        {
-          "level": 3,
-          "text": "例 1.5.4（折痕与切点的关系）`[中档]`"
-        },
-        {
-          "level": 2,
-          "text": "习题"
-        },
-        {
-          "level": 3,
-          "text": "A 组"
-        },
-        {
-          "level": 3,
-          "text": "B 组"
-        },
-        {
-          "level": 3,
-          "text": "C 组"
-        },
-        {
-          "level": 2,
-          "text": "小结"
-        }
-      ]
-    },
     "20-第二篇-2-表示与层次.md": {
-      "chars": 11160,
-      "cn_chars": 3436,
+      "chars": 11155,
+      "cn_chars": 3437,
       "lines": 443,
       "display_math_blocks": 32,
       "formula_tags": [],
@@ -831,7 +791,7 @@
         },
         {
           "level": 2,
-          "text": "2.4 五类问题与入口地图（入口轴）"
+          "text": "2.4 五类问题与它们的常用层"
         },
         {
           "level": 2,
@@ -1026,9 +986,9 @@
       ]
     },
     "29-第二篇导语.md": {
-      "chars": 1006,
-      "cn_chars": 583,
-      "lines": 39,
+      "chars": 1175,
+      "cn_chars": 706,
+      "lines": 45,
       "display_math_blocks": 0,
       "formula_tags": [],
       "numbered_conclusions": [],
@@ -1052,6 +1012,10 @@
         {
           "level": 2,
           "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
         }
       ]
     },
@@ -2021,9 +1985,9 @@
       ]
     },
     "39-第三篇导语.md": {
-      "chars": 892,
-      "cn_chars": 580,
-      "lines": 36,
+      "chars": 1077,
+      "cn_chars": 715,
+      "lines": 42,
       "display_math_blocks": 0,
       "formula_tags": [],
       "numbered_conclusions": [],
@@ -2047,6 +2011,10 @@
         {
           "level": 2,
           "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
         }
       ]
     },
@@ -2164,8 +2132,8 @@
       ]
     },
     "41-第三篇-11-共焦点.md": {
-      "chars": 7725,
-      "cn_chars": 1679,
+      "chars": 7586,
+      "cn_chars": 1663,
       "lines": 310,
       "display_math_blocks": 28,
       "formula_tags": [
@@ -2617,9 +2585,9 @@
       ]
     },
     "49-第四篇导语.md": {
-      "chars": 737,
-      "cn_chars": 530,
-      "lines": 34,
+      "chars": 949,
+      "cn_chars": 673,
+      "lines": 40,
       "display_math_blocks": 0,
       "formula_tags": [],
       "numbered_conclusions": [],
@@ -2643,6 +2611,10 @@
         {
           "level": 2,
           "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
         }
       ]
     },
@@ -2933,8 +2905,8 @@
       ]
     },
     "60-附录A-速查.md": {
-      "chars": 7607,
-      "cn_chars": 1236,
+      "chars": 7510,
+      "cn_chars": 1217,
       "lines": 209,
       "display_math_blocks": 6,
       "formula_tags": [],
@@ -2987,8 +2959,8 @@
       ]
     },
     "61-附录B-符号表.md": {
-      "chars": 1284,
-      "cn_chars": 330,
+      "chars": 1175,
+      "cn_chars": 312,
       "lines": 57,
       "display_math_blocks": 0,
       "formula_tags": [],
@@ -3467,13 +3439,13 @@
   },
   "totals": {
     "files": 34,
-    "chars": 295538,
-    "cn_chars": 79538,
-    "display_math_blocks": 897,
-    "formula_tags": 48,
-    "numbered_conclusions": 54,
-    "examples": 72,
-    "exercises": 116,
+    "chars": 283831,
+    "cn_chars": 77382,
+    "display_math_blocks": 852,
+    "formula_tags": 42,
+    "numbered_conclusions": 50,
+    "examples": 66,
+    "exercises": 119,
     "figures_refs": 15
   }
 }
