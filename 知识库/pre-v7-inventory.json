@@ -1,0 +1,3451 @@
+{
+  "generated_at": "2026-12-31T22:22:07",
+  "git_rev": "working-tree (pre-v7 baseline)",
+  "files": {
+    "00-导论.md": {
+      "chars": 7415,
+      "cn_chars": 3627,
+      "lines": 270,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [
+        "figures/fig-method-loop.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "导论"
+        },
+        {
+          "level": 2,
+          "text": "一、方法总纲：六步、五问、三答"
+        },
+        {
+          "level": 3,
+          "text": "1.1 六步主流程"
+        },
+        {
+          "level": 3,
+          "text": "1.2 五问：每一步的自检"
+        },
+        {
+          "level": 3,
+          "text": "1.3 三答：做完之后复盘"
+        },
+        {
+          "level": 2,
+          "text": "二、三个几何分支与一条代数主线"
+        },
+        {
+          "level": 2,
+          "text": "三、未知量的四个档位"
+        },
+        {
+          "level": 2,
+          "text": "四、五类问题"
+        },
+        {
+          "level": 2,
+          "text": "五、三层翻译：从题面到起始步骤"
+        },
+        {
+          "level": 3,
+          "text": "5.1 第一层：几何条件译成代数条件"
+        },
+        {
+          "level": 3,
+          "text": "5.2 第二层：代数结构归到五类问题"
+        },
+        {
+          "level": 3,
+          "text": "5.3 第三层：五类问题的起始写法"
+        },
+        {
+          "level": 2,
+          "text": "六、全书的结构"
+        },
+        {
+          "level": 2,
+          "text": "七、几条阅读路线"
+        },
+        {
+          "level": 2,
+          "text": "八、记号"
+        },
+        {
+          "level": 2,
+          "text": "九、章节结构"
+        },
+        {
+          "level": 2,
+          "text": "十、动笔之前"
+        }
+      ]
+    },
+    "09-第一篇导语.md": {
+      "chars": 1403,
+      "cn_chars": 876,
+      "lines": 46,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "第一篇 基础与工具"
+        },
+        {
+          "level": 2,
+          "text": "一、篇定位"
+        },
+        {
+          "level": 2,
+          "text": "二、各章分工"
+        },
+        {
+          "level": 2,
+          "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
+        }
+      ]
+    },
+    "10-第一篇-1.0-放缩成圆.md": {
+      "chars": 11335,
+      "cn_chars": 3400,
+      "lines": 457,
+      "display_math_blocks": 33,
+      "formula_tags": [],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "1.0.1"
+        },
+        {
+          "kind": "推论",
+          "rest": "1.0.1"
+        },
+        {
+          "kind": "推论",
+          "rest": "1.0.2"
+        },
+        {
+          "kind": "定义",
+          "rest": "1.0.1"
+        },
+        {
+          "kind": "定理",
+          "rest": "1.0.2"
+        },
+        {
+          "kind": "定理",
+          "rest": "1.0.3"
+        }
+      ],
+      "examples": [
+        "1.0.1",
+        "1.0.2",
+        "1.0.3"
+      ],
+      "exercise_counts": {
+        "A": 3,
+        "B": 4,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:1.0.1",
+        "A:1.0.2",
+        "A:1.0.3",
+        "B:1.0.4",
+        "B:1.0.5",
+        "B:1.0.6",
+        "B:1.0.7",
+        "C:1.0.8"
+      ],
+      "figure_refs": [
+        "figures/thales-squash.svg",
+        "figures/sigma-axis.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.0 放缩成圆：第零定义"
+        },
+        {
+          "level": 2,
+          "text": "1.0.0 适用问题与本节位置"
+        },
+        {
+          "level": 2,
+          "text": "1.0.1 圆的四条性质"
+        },
+        {
+          "level": 2,
+          "text": "1.0.2 压缩及其影响"
+        },
+        {
+          "level": 3,
+          "text": "斜率的变换"
+        },
+        {
+          "level": 3,
+          "text": "面积的变换"
+        },
+        {
+          "level": 3,
+          "text": "参数方程的对应"
+        },
+        {
+          "level": 3,
+          "text": "四条性质的变化"
+        },
+        {
+          "level": 2,
+          "text": "1.0.3 焦点与准线的来历"
+        },
+        {
+          "level": 2,
+          "text": "1.0.4 斜率积：第三定义、中点弦、共轭直径"
+        },
+        {
+          "level": 3,
+          "text": "压缩法的操作步骤"
+        },
+        {
+          "level": 3,
+          "text": "共轭直径的定义"
+        },
+        {
+          "level": 3,
+          "text": "平行弦的中点轨迹"
+        },
+        {
+          "level": 2,
+          "text": "1.0.5 $\\sigma$ 轴：三种曲线的统一"
+        },
+        {
+          "level": 3,
+          "text": "双曲线的情形"
+        },
+        {
+          "level": 3,
+          "text": "抛物线是椭圆的极限位置"
+        },
+        {
+          "level": 2,
+          "text": "1.0.6 适用范围与三类错误"
+        },
+        {
+          "level": 3,
+          "text": "保留的与失去的"
+        },
+        {
+          "level": 3,
+          "text": "三类错误"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 1.0.1（中点弦斜率）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.0.2（内接三角形最大面积）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.0.3（共轭半径构成的平行四边形）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "11-第一篇-1.1-转出来.md": {
+      "chars": 6949,
+      "cn_chars": 1930,
+      "lines": 273,
+      "display_math_blocks": 15,
+      "formula_tags": [
+        "1",
+        "2"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "1.1.1（Dandelin）"
+        },
+        {
+          "kind": "定理",
+          "rest": "1.1.2"
+        }
+      ],
+      "examples": [
+        "1.1.1",
+        "1.1.2"
+      ],
+      "exercise_counts": {
+        "A": 1,
+        "B": 4,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:1.1.1",
+        "B:1.1.2",
+        "B:1.1.3",
+        "B:1.1.4",
+        "B:1.1.5",
+        "C:1.1.6"
+      ],
+      "figure_refs": [
+        "figures/dandelin.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.1 转出来：平面截圆锥"
+        },
+        {
+          "level": 2,
+          "text": "1.1.0 适用问题与使用位置"
+        },
+        {
+          "level": 2,
+          "text": "1.1.1 三条预备"
+        },
+        {
+          "level": 2,
+          "text": "1.1.2 两个球，一个定值"
+        },
+        {
+          "level": 3,
+          "text": "由 $\\alpha,\\theta,h$ 计算的步骤与随讲例"
+        },
+        {
+          "level": 2,
+          "text": "1.1.3 一条直线，一个定比"
+        },
+        {
+          "level": 2,
+          "text": "1.1.4 三种截线"
+        },
+        {
+          "level": 2,
+          "text": "1.1.5 与第零定义的对照"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 1.1.1（求离心率）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.1.2（离心率的单调性）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "12-第一篇-1.2-折出来.md": {
+      "chars": 4812,
+      "cn_chars": 1564,
+      "lines": 208,
+      "display_math_blocks": 10,
+      "formula_tags": [],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "1.2.1"
+        },
+        {
+          "kind": "定义",
+          "rest": "1.2.1"
+        },
+        {
+          "kind": "推论",
+          "rest": "1.2.1（椭圆的光学性质）"
+        }
+      ],
+      "examples": [
+        "1.2.1",
+        "1.2.2"
+      ],
+      "exercise_counts": {
+        "A": 1,
+        "B": 3,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:1.2.1",
+        "B:1.2.2",
+        "B:1.2.3",
+        "B:1.2.4",
+        "C:1.2.5"
+      ],
+      "figure_refs": [
+        "figures/fold-ellipse.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.2 折出来：折纸与切线"
+        },
+        {
+          "level": 2,
+          "text": "1.2.0 适用问题与使用位置"
+        },
+        {
+          "level": 2,
+          "text": "1.2.1 折纸操作"
+        },
+        {
+          "level": 2,
+          "text": "1.2.2 折痕与椭圆相切"
+        },
+        {
+          "level": 3,
+          "text": "求折痕与切点的步骤及随讲例"
+        },
+        {
+          "level": 2,
+          "text": "1.2.3 包络：椭圆是折痕的包络"
+        },
+        {
+          "level": 2,
+          "text": "1.2.4 双曲线与抛物线的折法"
+        },
+        {
+          "level": 2,
+          "text": "1.2.5 折纸一次给出三样东西"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 1.2.1（由折纸读出 $a,b,c,e$）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.2.2（折痕与切点的关系）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "13-第一篇-1.3-切线族与包络.md": {
+      "chars": 2843,
+      "cn_chars": 861,
+      "lines": 151,
+      "display_math_blocks": 10,
+      "formula_tags": [],
+      "numbered_conclusions": [
+        {
+          "kind": "定义",
+          "rest": "1.3.1（包络）"
+        }
+      ],
+      "examples": [
+        "1.3.1"
+      ],
+      "exercise_counts": {
+        "A": 2,
+        "B": 1
+      },
+      "exercise_nums": [
+        "A:1.3.1",
+        "A:1.3.2",
+        "B:1.3.3"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.3 切出来：切线族与包络"
+        },
+        {
+          "level": 2,
+          "text": "1.3.0 适用问题与写法选择"
+        },
+        {
+          "level": 2,
+          "text": "1.3.1 切线的三种写法"
+        },
+        {
+          "level": 3,
+          "text": "用切点写"
+        },
+        {
+          "level": 3,
+          "text": "用参数写"
+        },
+        {
+          "level": 3,
+          "text": "用斜率写"
+        },
+        {
+          "level": 2,
+          "text": "1.3.2 一族切线的包络"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 1.3.1（用判别式求包络）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "14-第一篇-1.4-四定义.md": {
+      "chars": 7558,
+      "cn_chars": 1935,
+      "lines": 281,
+      "display_math_blocks": 19,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [
+        "1.4.1",
+        "1.4.2",
+        "1.4.3",
+        "1.4.4",
+        "1.4.5"
+      ],
+      "exercise_counts": {
+        "A": 3,
+        "B": 2,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:1.4.1",
+        "A:1.4.2",
+        "A:1.4.3",
+        "B:1.4.4",
+        "B:1.4.5",
+        "C:1.4.6"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.4 四个定义：$e$ 的四个名字"
+        },
+        {
+          "level": 2,
+          "text": "1.4.1 四条来路"
+        },
+        {
+          "level": 2,
+          "text": "1.4.2 谁推出谁"
+        },
+        {
+          "level": 2,
+          "text": "1.4.3 $e$ 的四个名字"
+        },
+        {
+          "level": 2,
+          "text": "1.4.4 条件与定义选用表"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 1.4.1（用一定义）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.4.2（用二定义）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.4.3（用三定义）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.4.4（用二定义求轨迹）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 1.4.5（对径点的斜率积）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        }
+      ]
+    },
+    "15-第一篇-1.5-标准量.md": {
+      "chars": 5713,
+      "cn_chars": 1395,
+      "lines": 245,
+      "display_math_blocks": 21,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "1.5 三种曲线的标准量与渐近线"
+        },
+        {
+          "level": 2,
+          "text": "1.5.0 使用位置"
+        },
+        {
+          "level": 2,
+          "text": "1.5.1 标准方程与焦点位置"
+        },
+        {
+          "level": 2,
+          "text": "1.5.2 范围、顶点与轴"
+        },
+        {
+          "level": 2,
+          "text": "1.5.3 焦半径的坐标式"
+        },
+        {
+          "level": 2,
+          "text": "1.5.4 渐近线"
+        },
+        {
+          "level": 2,
+          "text": "随讲例（由渐近线定双曲线）"
+        },
+        {
+          "level": 2,
+          "text": "1.5 小结"
+        },
+        {
+          "level": 2,
+          "text": "第一章小结"
+        },
+        {
+          "level": 3,
+          "text": "三张表"
+        },
+        {
+          "level": 3,
+          "text": "本章留下什么"
+        },
+        {
+          "level": 3,
+          "text": "下一章"
+        }
+      ]
+    },
+    "20-第二篇-2-表示与层次.md": {
+      "chars": 11155,
+      "cn_chars": 3437,
+      "lines": 443,
+      "display_math_blocks": 32,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {
+        "A": 2,
+        "B": 3,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:2.1",
+        "A:2.2",
+        "B:2.3",
+        "B:2.4",
+        "B:2.5",
+        "C:2.6"
+      ],
+      "figure_refs": [
+        "figures/fig-involution.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "2 曲线的表示与四个层次"
+        },
+        {
+          "level": 2,
+          "text": "2.1 一个动作，四个层次"
+        },
+        {
+          "level": 2,
+          "text": "2.2 三个对比"
+        },
+        {
+          "level": 3,
+          "text": "对比一：层 4 与层 1（焦点弦）"
+        },
+        {
+          "level": 3,
+          "text": "对比二：层 4 与层 2（中点弦）"
+        },
+        {
+          "level": 3,
+          "text": "对比三：层 0"
+        },
+        {
+          "level": 2,
+          "text": "2.3 每一层丢掉了什么"
+        },
+        {
+          "level": 2,
+          "text": "2.4 五类问题与它们的常用层"
+        },
+        {
+          "level": 2,
+          "text": "2.5 层 1 的三种参数"
+        },
+        {
+          "level": 3,
+          "text": "2.5.1 极坐标"
+        },
+        {
+          "level": 3,
+          "text": "2.5.2 三角代换"
+        },
+        {
+          "level": 3,
+          "text": "2.5.3 直线参数方程"
+        },
+        {
+          "level": 3,
+          "text": "2.5.4 参数角与和差弦"
+        },
+        {
+          "level": 2,
+          "text": "2.6 设点还是设线"
+        },
+        {
+          "level": 2,
+          "text": "2.7 什么时候不能降"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "21-第二篇-3-代数工具与两根化.md": {
+      "chars": 13225,
+      "cn_chars": 2830,
+      "lines": 483,
+      "display_math_blocks": 61,
+      "formula_tags": [
+        "3.1",
+        "3.2",
+        "3.3",
+        "3.4",
+        "3.5",
+        "3.6",
+        "3.7",
+        "3.8",
+        "3.9",
+        "3.10",
+        "3.11"
+      ],
+      "numbered_conclusions": [],
+      "examples": [
+        "3.1"
+      ],
+      "exercise_counts": {
+        "A": 1,
+        "B": 1,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:3.1",
+        "B:3.2",
+        "C:3.3"
+      ],
+      "figure_refs": [
+        "figures/fig-chord-params.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "3 代数工具与两根化"
+        },
+        {
+          "level": 2,
+          "text": "3.1 联立、韦达与硬解定理"
+        },
+        {
+          "level": 3,
+          "text": "3.1.1 设 $y=kx+m$"
+        },
+        {
+          "level": 3,
+          "text": "3.1.2 设 $x=my+t$"
+        },
+        {
+          "level": 3,
+          "text": "3.1.3 弦长与硬解定理"
+        },
+        {
+          "level": 2,
+          "text": "3.2 层 2 的三类工具"
+        },
+        {
+          "level": 3,
+          "text": "3.2.1 韦达"
+        },
+        {
+          "level": 3,
+          "text": "3.2.2 点乘双根"
+        },
+        {
+          "level": 3,
+          "text": "3.2.3 点差法与定比点差"
+        },
+        {
+          "level": 2,
+          "text": "3.3 两根化与弦坐标"
+        },
+        {
+          "level": 3,
+          "text": "3.3.1 参数化"
+        },
+        {
+          "level": 3,
+          "text": "3.3.2 弦方程与两个参数 $s,q$"
+        },
+        {
+          "level": 3,
+          "text": "3.3.3 由 $s,q$ 直接读出弦长、中点与极点"
+        },
+        {
+          "level": 3,
+          "text": "3.3.4 线性条件给出定点"
+        },
+        {
+          "level": 3,
+          "text": "3.3.5 随讲例"
+        },
+        {
+          "level": 3,
+          "text": "3.3.6 两根化操作表"
+        },
+        {
+          "level": 3,
+          "text": "3.3.7 双曲线与抛物线的两根化"
+        },
+        {
+          "level": 3,
+          "text": "3.3.8 斜率条件的定点与包络总表"
+        },
+        {
+          "level": 2,
+          "text": "3.4 工具选择与失效检查"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 3.1（2024·新课标Ⅰ）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "29-第二篇导语.md": {
+      "chars": 1175,
+      "cn_chars": 706,
+      "lines": 45,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "第二篇 方法与题型"
+        },
+        {
+          "level": 2,
+          "text": "一、篇定位"
+        },
+        {
+          "level": 2,
+          "text": "二、各章分工"
+        },
+        {
+          "level": 2,
+          "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
+        }
+      ]
+    },
+    "30-第二篇-4-中点.md": {
+      "chars": 11355,
+      "cn_chars": 3402,
+      "lines": 442,
+      "display_math_blocks": 41,
+      "formula_tags": [
+        "4.2"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "4.1（中点弦斜率）"
+        },
+        {
+          "kind": "定理",
+          "rest": "4.2（平行弦的中点轨迹）"
+        },
+        {
+          "kind": "定理",
+          "rest": "4.3（中点弦存在性）"
+        }
+      ],
+      "examples": [],
+      "exercise_counts": {
+        "A": 2,
+        "B": 3,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:4.1",
+        "A:4.2",
+        "B:4.3",
+        "B:4.4",
+        "B:4.5",
+        "C:4.6"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "4 中点"
+        },
+        {
+          "level": 2,
+          "text": "4.1 题型识别与解题路径"
+        },
+        {
+          "level": 2,
+          "text": "4.2 点差法"
+        },
+        {
+          "level": 3,
+          "text": "4.2.1 用途与结论"
+        },
+        {
+          "level": 3,
+          "text": "4.2.2 原理推导"
+        },
+        {
+          "level": 3,
+          "text": "4.2.3 操作步骤"
+        },
+        {
+          "level": 3,
+          "text": "4.2.4 标准书写"
+        },
+        {
+          "level": 3,
+          "text": "4.2.5 例 4.1（求中点弦）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "4.2.6 边界与易错"
+        },
+        {
+          "level": 2,
+          "text": "4.3 共轭直径与平行弦中点"
+        },
+        {
+          "level": 3,
+          "text": "4.3.1 结论"
+        },
+        {
+          "level": 3,
+          "text": "4.3.2 操作步骤"
+        },
+        {
+          "level": 3,
+          "text": "4.3.3 边界"
+        },
+        {
+          "level": 3,
+          "text": "4.3.4 随讲例"
+        },
+        {
+          "level": 3,
+          "text": "4.3.5 例 4.2（过定点的弦的中点轨迹）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "4.3.6 边界与易错"
+        },
+        {
+          "level": 2,
+          "text": "4.4 中点弦存在性判定"
+        },
+        {
+          "level": 3,
+          "text": "4.4.1 用途与结论"
+        },
+        {
+          "level": 3,
+          "text": "4.4.2 原理推导"
+        },
+        {
+          "level": 3,
+          "text": "4.4.3 随讲例（2023 全国乙）"
+        },
+        {
+          "level": 3,
+          "text": "4.4.4 例 4.3（存在性判断）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "4.4.5 边界与易错"
+        },
+        {
+          "level": 2,
+          "text": "4.5 中点弦综合操作：弦长与选层"
+        },
+        {
+          "level": 3,
+          "text": "4.5.1 操作流程"
+        },
+        {
+          "level": 3,
+          "text": "4.5.2 中点弦长公式"
+        },
+        {
+          "level": 3,
+          "text": "4.5.3 随讲例"
+        },
+        {
+          "level": 3,
+          "text": "4.5.4 选层表"
+        },
+        {
+          "level": 3,
+          "text": "4.5.5 组合题型入口"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "31-第二篇-5-张角.md": {
+      "chars": 11201,
+      "cn_chars": 2318,
+      "lines": 404,
+      "display_math_blocks": 41,
+      "formula_tags": [
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "5.1",
+        "5.2"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "5.1"
+        },
+        {
+          "kind": "定理",
+          "rest": "5.2"
+        }
+      ],
+      "examples": [
+        "5.1",
+        "5.2",
+        "5.3",
+        "5.4",
+        "5.5"
+      ],
+      "exercise_counts": {
+        "A": 1,
+        "B": 4,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:5.1",
+        "B:5.2",
+        "B:5.3",
+        "B:5.4",
+        "B:5.5",
+        "C:5.6"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "5 张角"
+        },
+        {
+          "level": 2,
+          "text": "5.1 题型识别"
+        },
+        {
+          "level": 2,
+          "text": "5.2 层 0：第三定义"
+        },
+        {
+          "level": 2,
+          "text": "5.3 齐次化：把两个斜率变成同一个方程的根"
+        },
+        {
+          "level": 2,
+          "text": "5.4 由斜率关系求定点"
+        },
+        {
+          "level": 3,
+          "text": "5.4.1 直角张弦的定点"
+        },
+        {
+          "level": 3,
+          "text": "5.4.2 斜率条件总表的使用"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 5.1（积为定值求定点）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 5.2（用齐次化处理一般位置）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 5.3（和为定值）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 5.4（2022·新高考Ⅰ）`[压轴]`"
+        },
+        {
+          "level": 3,
+          "text": "例 5.5（斜率积为定值求定点）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "32-第二篇-6-焦点.md": {
+      "chars": 23014,
+      "cn_chars": 4199,
+      "lines": 795,
+      "display_math_blocks": 102,
+      "formula_tags": [
+        "6.3",
+        "6.4",
+        "6.5"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "6.1"
+        },
+        {
+          "kind": "定理",
+          "rest": "6.2"
+        },
+        {
+          "kind": "推论",
+          "rest": "6.2.1"
+        },
+        {
+          "kind": "定理",
+          "rest": "6.3（三角形式）"
+        }
+      ],
+      "examples": [
+        "6.1",
+        "6.2",
+        "6.3",
+        "6.4",
+        "6.5",
+        "6.6",
+        "6.7",
+        "6.8"
+      ],
+      "exercise_counts": {
+        "A": 3,
+        "B": 2,
+        "C": 2
+      },
+      "exercise_nums": [
+        "A:6.1",
+        "A:6.2",
+        "A:6.3",
+        "B:6.4",
+        "B:6.5",
+        "C:6.6",
+        "C:6.7"
+      ],
+      "figure_refs": [
+        "figures/fig-focal-angle.svg",
+        "figures/focal-incircle.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "6 焦点"
+        },
+        {
+          "level": 2,
+          "text": "6.1 题型识别"
+        },
+        {
+          "level": 2,
+          "text": "6.2 降到 1：极坐标方程"
+        },
+        {
+          "level": 2,
+          "text": "6.3 倒数和：一个与角度无关的定值"
+        },
+        {
+          "level": 2,
+          "text": "6.4 坐标版：用 $x=my+c$ 设线"
+        },
+        {
+          "level": 2,
+          "text": "6.5 三种平均"
+        },
+        {
+          "level": 2,
+          "text": "6.6 焦点弦的三角形式"
+        },
+        {
+          "level": 2,
+          "text": "6.7 焦点三角形与焦半径模型"
+        },
+        {
+          "level": 3,
+          "text": "6.7.1 椭圆的焦点三角形"
+        },
+        {
+          "level": 3,
+          "text": "6.7.2 双曲线的焦点三角形"
+        },
+        {
+          "level": 3,
+          "text": "6.7.3 内心、旁心坐标与轨迹"
+        },
+        {
+          "level": 3,
+          "text": "6.7.4 焦点弦与对焦点三角形的最值"
+        },
+        {
+          "level": 2,
+          "text": "6.8 抛物线焦点弦的定值与平均性质"
+        },
+        {
+          "level": 3,
+          "text": "6.8.1 焦点关于切线的对称点与垂足轨迹"
+        },
+        {
+          "level": 2,
+          "text": "6.9 焦点弦定比分点求离心率"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 6.1（抛物线焦点弦）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 6.2（倒数和）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 6.3（椭圆的坐标版焦点弦）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 6.4（最短焦点弦）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 6.5（用倾斜角算弦长）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 6.6（用三角形式求最值）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 6.7（以焦点弦为直径的圆）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 6.8（焦点弦三角形的内切圆）`[压轴]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "33-第二篇-7-极线.md": {
+      "chars": 26518,
+      "cn_chars": 5874,
+      "lines": 967,
+      "display_math_blocks": 111,
+      "formula_tags": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "7.1"
+        },
+        {
+          "kind": "定义",
+          "rest": "7.1"
+        },
+        {
+          "kind": "定理",
+          "rest": "7.2（互反）"
+        },
+        {
+          "kind": "定理",
+          "rest": "7.3（极线过定点）"
+        },
+        {
+          "kind": "推论",
+          "rest": ""
+        },
+        {
+          "kind": "定理",
+          "rest": "7.4"
+        },
+        {
+          "kind": "推论",
+          "rest": ""
+        },
+        {
+          "kind": "定理",
+          "rest": "7.5"
+        },
+        {
+          "kind": "定理",
+          "rest": "7.6"
+        },
+        {
+          "kind": "结论",
+          "rest": ""
+        }
+      ],
+      "examples": [
+        "7.1",
+        "7.2",
+        "7.3",
+        "7.4",
+        "7.5",
+        "7.6",
+        "7.7",
+        "7.8",
+        "7.9"
+      ],
+      "exercise_counts": {
+        "A": 2,
+        "B": 5,
+        "C": 3
+      },
+      "exercise_nums": [
+        "A:7.1",
+        "A:7.2",
+        "B:7.3",
+        "B:7.4",
+        "B:7.5",
+        "B:7.6",
+        "B:7.7",
+        "C:7.8",
+        "C:7.9",
+        "C:7.10"
+      ],
+      "figure_refs": [
+        "figures/polar-line.svg",
+        "figures/fig-monge.svg",
+        "figures/fig-two-tangents.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "7 极线"
+        },
+        {
+          "level": 2,
+          "text": "7.1 题型识别"
+        },
+        {
+          "level": 2,
+          "text": "7.2 配极的统一来源"
+        },
+        {
+          "level": 3,
+          "text": "7.2.1 切点弦"
+        },
+        {
+          "level": 3,
+          "text": "7.2.2 极线"
+        },
+        {
+          "level": 3,
+          "text": "7.2.3 外点的统一刻画"
+        },
+        {
+          "level": 4,
+          "text": "椭圆与双曲线：同一个 $S$"
+        },
+        {
+          "level": 4,
+          "text": "抛物线：标量 $G$"
+        },
+        {
+          "level": 4,
+          "text": "随讲例"
+        },
+        {
+          "level": 2,
+          "text": "7.3 极线的三条性质"
+        },
+        {
+          "level": 3,
+          "text": "7.3.1 切点弦长度"
+        },
+        {
+          "level": 3,
+          "text": "7.3.2 配极对偶：共线与共点互换"
+        },
+        {
+          "level": 3,
+          "text": "7.3.3 切点三角形的斜坐标（选读）"
+        },
+        {
+          "level": 2,
+          "text": "7.4 蒙日圆"
+        },
+        {
+          "level": 2,
+          "text": "7.5 抛物线：切线交点与阿基米德三角形"
+        },
+        {
+          "level": 2,
+          "text": "7.6 同解方程与二次曲线系"
+        },
+        {
+          "level": 3,
+          "text": "同解方程"
+        },
+        {
+          "level": 3,
+          "text": "二次曲线系"
+        },
+        {
+          "level": 3,
+          "text": "四点共圆的参数判别"
+        },
+        {
+          "level": 2,
+          "text": "7.7 切线性质与倾斜角互补的弦"
+        },
+        {
+          "level": 2,
+          "text": "7.8 两切线斜率与夹角"
+        },
+        {
+          "level": 3,
+          "text": "7.8.1 中心张角弦与姊妹圆"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 7.1（切点弦）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.2（抛物线的切点弦）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.3（切点弦与极线）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.4（蒙日圆）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.5（阿基米德三角形）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.6（2023·新高考Ⅱ）`[压轴]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.7（准线上的点作切线）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.8（准线上的点作切线）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 7.9（对称点藏起来的定点）`[压轴]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "34-第二篇-8-对合.md": {
+      "chars": 10712,
+      "cn_chars": 2693,
+      "lines": 433,
+      "display_math_blocks": 44,
+      "formula_tags": [
+        "8.3",
+        "8.4",
+        "8.2",
+        "8.1"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定义",
+          "rest": "8.1"
+        },
+        {
+          "kind": "性质",
+          "rest": ""
+        },
+        {
+          "kind": "定义",
+          "rest": "8.2（调和点列）"
+        },
+        {
+          "kind": "定理",
+          "rest": "8.1"
+        },
+        {
+          "kind": "定义",
+          "rest": "8.3（线束的交比）"
+        },
+        {
+          "kind": "推论",
+          "rest": "8.1（截线）"
+        },
+        {
+          "kind": "定理",
+          "rest": "8.2（垂直对的特殊形式）"
+        },
+        {
+          "kind": "定义",
+          "rest": "8.4（对合）"
+        },
+        {
+          "kind": "性质",
+          "rest": ""
+        },
+        {
+          "kind": "定理",
+          "rest": "8.3"
+        },
+        {
+          "kind": "定义",
+          "rest": "8.5"
+        },
+        {
+          "kind": "定理",
+          "rest": "8.4（伴侣点的三条性质）"
+        }
+      ],
+      "examples": [
+        "8.1",
+        "8.2",
+        "8.3"
+      ],
+      "exercise_counts": {
+        "A": 2,
+        "B": 3,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:8.1",
+        "A:8.2",
+        "B:8.3",
+        "B:8.4",
+        "B:8.5",
+        "C:8.6"
+      ],
+      "figure_refs": [
+        "figures/harmonic-division.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "8 对合"
+        },
+        {
+          "level": 2,
+          "text": "8.1 题型识别"
+        },
+        {
+          "level": 2,
+          "text": "8.2 交比"
+        },
+        {
+          "level": 2,
+          "text": "8.3 极线调和分割过定点的弦"
+        },
+        {
+          "level": 2,
+          "text": "8.4 调和线束"
+        },
+        {
+          "level": 3,
+          "text": "8.4.1 调和与交比的计算"
+        },
+        {
+          "level": 2,
+          "text": "8.5 对合"
+        },
+        {
+          "level": 2,
+          "text": "8.6 伴侣点"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 8.1（调和分割）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 8.2（调和分割的数值核对）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 8.3（对合的不动点）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "35-第二篇-9-边界.md": {
+      "chars": 9861,
+      "cn_chars": 2309,
+      "lines": 389,
+      "display_math_blocks": 32,
+      "formula_tags": [
+        "9.1"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "9.1（对称多项式定理）"
+        }
+      ],
+      "examples": [
+        "9.1",
+        "9.2",
+        "9.3",
+        "9.4"
+      ],
+      "exercise_counts": {
+        "A": 2,
+        "B": 3,
+        "C": 2
+      },
+      "exercise_nums": [
+        "A:9.1",
+        "A:9.2",
+        "B:9.3",
+        "B:9.4",
+        "B:9.5",
+        "C:9.6",
+        "C:9.7"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "9 降维的边界"
+        },
+        {
+          "level": 2,
+          "text": "9.1 非对称：层 2 的天花板"
+        },
+        {
+          "level": 2,
+          "text": "9.2 斜率不存在"
+        },
+        {
+          "level": 2,
+          "text": "9.3 过原点：齐次化失效"
+        },
+        {
+          "level": 2,
+          "text": "9.4 中点弦不存在"
+        },
+        {
+          "level": 2,
+          "text": "9.5 判据表：动笔前先过一遍"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 9.1（非对称）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 9.2（斜率不存在）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 9.3（2021·北京）`[压轴]`"
+        },
+        {
+          "level": 3,
+          "text": "例 9.4（存在性：对称弦）`[压轴]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "level": 2,
+          "text": "第二篇小结"
+        }
+      ]
+    },
+    "39-第三篇导语.md": {
+      "chars": 1077,
+      "cn_chars": 715,
+      "lines": 42,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "第三篇 综合与考场"
+        },
+        {
+          "level": 2,
+          "text": "一、篇定位"
+        },
+        {
+          "level": 2,
+          "text": "二、各章分工"
+        },
+        {
+          "level": 2,
+          "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
+        }
+      ]
+    },
+    "40-第三篇-10-两率.md": {
+      "chars": 11305,
+      "cn_chars": 2105,
+      "lines": 418,
+      "display_math_blocks": 41,
+      "formula_tags": [
+        "10.1",
+        "10.2"
+      ],
+      "numbered_conclusions": [],
+      "examples": [
+        "10.1",
+        "10.2",
+        "10.3",
+        "10.4",
+        "10.5",
+        "10.6",
+        "10.7"
+      ],
+      "exercise_counts": {
+        "A": 3,
+        "B": 2,
+        "C": 2
+      },
+      "exercise_nums": [
+        "A:10.1",
+        "A:10.2",
+        "A:10.3",
+        "B:10.4",
+        "B:10.5",
+        "C:10.6",
+        "C:10.7"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "10 串联：两率"
+        },
+        {
+          "level": 2,
+          "text": "10.1 串联：一条曲线上先后用两类工具"
+        },
+        {
+          "level": 2,
+          "text": "10.2 两个率"
+        },
+        {
+          "level": 2,
+          "text": "10.3 同一个常数，三对直线"
+        },
+        {
+          "level": 2,
+          "text": "10.4 两率之间的换算"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 10.1（由斜率积求离心率）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 10.2（由一斜率求另一斜率与点）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 10.3（串联：先定弦，再求轨迹）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 10.4（双曲线情形）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "随讲例：三处 $e^2-1$ 的数值核对"
+        },
+        {
+          "level": 3,
+          "text": "例 10.5（2020·新高考Ⅰ）`[压轴]`"
+        },
+        {
+          "level": 3,
+          "text": "例 10.6（$OA\\perp OB$ 的两个定值）`[压轴]`"
+        },
+        {
+          "level": 3,
+          "text": "例 10.7（以 $MN$ 为直径的圆过定点）`[压轴]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "41-第三篇-11-共焦点.md": {
+      "chars": 7586,
+      "cn_chars": 1663,
+      "lines": 310,
+      "display_math_blocks": 28,
+      "formula_tags": [
+        "11.1"
+      ],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "11.1"
+        },
+        {
+          "kind": "定理",
+          "rest": "11.2（正交）"
+        }
+      ],
+      "examples": [
+        "11.1",
+        "11.2",
+        "11.3",
+        "11.4"
+      ],
+      "exercise_counts": {
+        "A": 1,
+        "B": 4,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:11.1",
+        "B:11.2",
+        "B:11.3",
+        "B:11.4",
+        "B:11.5",
+        "C:11.6"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "11 并联：共焦点"
+        },
+        {
+          "level": 2,
+          "text": "11.1 并联：两条曲线共用同一个量"
+        },
+        {
+          "level": 2,
+          "text": "11.2 共焦点的代数表达"
+        },
+        {
+          "level": 2,
+          "text": "11.3 交点到两焦点的距离"
+        },
+        {
+          "level": 2,
+          "text": "11.4 公共点处的离心率恒等式"
+        },
+        {
+          "level": 2,
+          "text": "11.5 第二焦点在无穷远"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 11.1（求共焦点的双曲线）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 11.2（核对定理 11.1）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 11.3（离心率之间的关系）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "随讲例（并联的两步）"
+        },
+        {
+          "level": 3,
+          "text": "例 11.4（共焦点的椭圆与双曲线）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "42-第三篇-12-对偶.md": {
+      "chars": 5959,
+      "cn_chars": 1863,
+      "lines": 268,
+      "display_math_blocks": 13,
+      "formula_tags": [],
+      "numbered_conclusions": [
+        {
+          "kind": "定理",
+          "rest": "12.1（交比不变）"
+        },
+        {
+          "kind": "定理",
+          "rest": "12.2（蝴蝶定理·配极形式）"
+        },
+        {
+          "kind": "结论",
+          "rest": ""
+        }
+      ],
+      "examples": [
+        "12.1",
+        "12.2",
+        "12.3"
+      ],
+      "exercise_counts": {
+        "A": 1,
+        "B": 4,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:12.1",
+        "B:12.2",
+        "B:12.3",
+        "B:12.4",
+        "B:12.5",
+        "C:12.6"
+      ],
+      "figure_refs": [
+        "figures/fig-butterfly.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "12 对偶：定比与蝴蝶定理"
+        },
+        {
+          "level": 2,
+          "text": "12.1 对偶：把关于点的话换成关于线的话"
+        },
+        {
+          "level": 2,
+          "text": "12.2 哪些概念没有对偶"
+        },
+        {
+          "level": 2,
+          "text": "12.3 定比、交比与线束"
+        },
+        {
+          "level": 2,
+          "text": "12.4 蝴蝶定理"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 12.1（对偶的用法）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 12.2（蝴蝶定理的数值核对）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 12.3（完全四边形：两点共线与一个定值）`[压轴]`"
+        },
+        {
+          "level": 2,
+          "text": "随讲例（定比分点与交比）"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "level": 2,
+          "text": "本篇小结"
+        }
+      ]
+    },
+    "43-第三篇-13-一题多解.md": {
+      "chars": 6221,
+      "cn_chars": 2114,
+      "lines": 316,
+      "display_math_blocks": 23,
+      "formula_tags": [
+        "13.1",
+        "13.2",
+        "13.3"
+      ],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:13.1",
+        "A:13.2",
+        "B:13.3",
+        "B:13.4",
+        "C:13.5"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "13 一题多解与降维决策"
+        },
+        {
+          "level": 2,
+          "text": "13.1 一道题，三个层次"
+        },
+        {
+          "level": 2,
+          "text": "13.2 决策树"
+        },
+        {
+          "level": 2,
+          "text": "13.3 书写的四个评分点"
+        },
+        {
+          "level": 2,
+          "text": "13.4 压轴演练：一道题，两种解法"
+        },
+        {
+          "level": 3,
+          "text": "解法一（配极，三行）"
+        },
+        {
+          "level": 3,
+          "text": "解法二（坐标，六行）"
+        },
+        {
+          "level": 3,
+          "text": "两种解法的比较"
+        },
+        {
+          "level": 2,
+          "text": "13.5 设斜率链：一种保底解法（选读）"
+        },
+        {
+          "level": 3,
+          "text": "13.5.1 四步流程"
+        },
+        {
+          "level": 3,
+          "text": "13.5.2 最小闭环：两条线"
+        },
+        {
+          "level": 3,
+          "text": "13.5.3 四条线：由交比收束"
+        },
+        {
+          "level": 3,
+          "text": "13.5.4 与齐次化怎么选"
+        },
+        {
+          "level": 2,
+          "text": "随讲例（决策树的一次实际使用）"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "level": 2,
+          "text": "本篇收束：选层"
+        }
+      ]
+    },
+    "44-第三篇-14-方法总装.md": {
+      "chars": 12907,
+      "cn_chars": 4567,
+      "lines": 483,
+      "display_math_blocks": 22,
+      "formula_tags": [],
+      "numbered_conclusions": [
+        {
+          "kind": "定义",
+          "rest": "域的四个来源"
+        }
+      ],
+      "examples": [
+        "14.1",
+        "14.2"
+      ],
+      "exercise_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:14.1",
+        "A:14.2",
+        "B:14.3",
+        "B:14.4",
+        "C:14.5"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "14 方法总装：条件、题型与检查清单"
+        },
+        {
+          "level": 2,
+          "text": "14.1 拿到题先认题型"
+        },
+        {
+          "level": 2,
+          "text": "14.2 先把条件翻译成代数"
+        },
+        {
+          "level": 2,
+          "text": "14.3 定点问题"
+        },
+        {
+          "level": 2,
+          "text": "14.4 定值问题"
+        },
+        {
+          "level": 2,
+          "text": "14.5 最值与范围"
+        },
+        {
+          "level": 3,
+          "text": "14.5.1 目标值线束判别式法"
+        },
+        {
+          "level": 2,
+          "text": "14.6 轨迹、隐圆与阿波罗尼斯圆"
+        },
+        {
+          "level": 2,
+          "text": "14.7 存在性与探究"
+        },
+        {
+          "level": 2,
+          "text": "14.8 证明题"
+        },
+        {
+          "level": 2,
+          "text": "14.9 先猜后证与特殊位置"
+        },
+        {
+          "level": 2,
+          "text": "14.10 动笔前的检查清单"
+        },
+        {
+          "level": 2,
+          "text": "14.11 方法选择速查"
+        },
+        {
+          "level": 2,
+          "text": "14.12 结论的分布与用法"
+        },
+        {
+          "level": 3,
+          "text": "14.12.1 两条轴"
+        },
+        {
+          "level": 3,
+          "text": "14.12.2 读一条结论：焦点弦中点轨迹"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 14.1（读表定位）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 14.2（从一个格推出另一个格）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "随讲例（把一格拆成两格）"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        }
+      ]
+    },
+    "49-第四篇导语.md": {
+      "chars": 949,
+      "cn_chars": 673,
+      "lines": 40,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "第四篇 证明与命题"
+        },
+        {
+          "level": 2,
+          "text": "一、篇定位"
+        },
+        {
+          "level": 2,
+          "text": "二、各章分工"
+        },
+        {
+          "level": 2,
+          "text": "三、读完这一篇能回答"
+        },
+        {
+          "level": 2,
+          "text": "四、使用建议"
+        }
+      ]
+    },
+    "50-第四篇-15-证明工具箱.md": {
+      "chars": 15599,
+      "cn_chars": 4931,
+      "lines": 659,
+      "display_math_blocks": 63,
+      "formula_tags": [
+        "15.1"
+      ],
+      "numbered_conclusions": [],
+      "examples": [
+        "15.1",
+        "15.2",
+        "15.3",
+        "15.4"
+      ],
+      "exercise_counts": {
+        "A": 2,
+        "B": 3,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:15.1",
+        "A:15.2",
+        "B:15.3",
+        "B:15.4",
+        "B:15.5",
+        "C:15.6"
+      ],
+      "figure_refs": [
+        "figures/fig-hyperbola-uv.svg"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "15 证明工具箱"
+        },
+        {
+          "level": 2,
+          "text": "15.1 五个工具"
+        },
+        {
+          "level": 2,
+          "text": "15.2 仿射变换"
+        },
+        {
+          "level": 3,
+          "text": "15.2.1 一般形式"
+        },
+        {
+          "level": 3,
+          "text": "15.2.2 什么保住了，什么变了"
+        },
+        {
+          "level": 3,
+          "text": "15.2.3 三种标准形"
+        },
+        {
+          "level": 3,
+          "text": "15.2.4 例子：用 $uv=1$ 重算中点弦"
+        },
+        {
+          "level": 3,
+          "text": "15.2.5 使用仿射的三步"
+        },
+        {
+          "level": 2,
+          "text": "15.3 配极变换：三步"
+        },
+        {
+          "level": 2,
+          "text": "15.4 两个变换一起用"
+        },
+        {
+          "level": 2,
+          "text": "15.5 变换的适用范围"
+        },
+        {
+          "level": 2,
+          "text": "15.6 反向使用"
+        },
+        {
+          "level": 2,
+          "text": "15.7 旋转与斜椭圆"
+        },
+        {
+          "level": 3,
+          "text": "15.7.1 一般二次曲线的标准形与特征值"
+        },
+        {
+          "level": 2,
+          "text": "15.8 参数与两根：证明模板"
+        },
+        {
+          "level": 3,
+          "text": "模板一：中点弦"
+        },
+        {
+          "level": 3,
+          "text": "模板二：线性条件给定点"
+        },
+        {
+          "level": 3,
+          "text": "模板三：四点共圆"
+        },
+        {
+          "level": 3,
+          "text": "模板四：同构系数配凑"
+        },
+        {
+          "level": 3,
+          "text": "模板五：同构二次方程"
+        },
+        {
+          "level": 2,
+          "text": "15.9 极坐标与焦半径：证明模板"
+        },
+        {
+          "level": 3,
+          "text": "圆锥曲线的极坐标方程"
+        },
+        {
+          "level": 3,
+          "text": "焦点弦倒数和"
+        },
+        {
+          "level": 3,
+          "text": "弦长"
+        },
+        {
+          "level": 2,
+          "text": "15.10 结论来源表与自证方法"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 15.1（压缩生成面积结论）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 15.2（用一般仿射算面积比）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 15.3（配极认出命题）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 15.4（判断一个结论的来源）`[中档]`"
+        },
+        {
+          "level": 2,
+          "text": "随讲例（变换失效的一处）"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        }
+      ]
+    },
+    "51-第四篇-16-命题背景.md": {
+      "chars": 5643,
+      "cn_chars": 2627,
+      "lines": 236,
+      "display_math_blocks": 5,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [
+        "16.1",
+        "16.2",
+        "16.3"
+      ],
+      "exercise_counts": {
+        "A": 2,
+        "B": 2,
+        "C": 1
+      },
+      "exercise_nums": [
+        "A:16.1",
+        "A:16.2",
+        "B:16.3",
+        "B:16.4",
+        "C:16.5"
+      ],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "16 命题背景与反推"
+        },
+        {
+          "level": 2,
+          "text": "16.1 六种生成方式"
+        },
+        {
+          "level": 2,
+          "text": "16.2 定义与度量"
+        },
+        {
+          "level": 2,
+          "text": "16.3 仿射压缩"
+        },
+        {
+          "level": 2,
+          "text": "16.4 配极对偶"
+        },
+        {
+          "level": 2,
+          "text": "16.5 参数与交比"
+        },
+        {
+          "level": 2,
+          "text": "16.6 曲线系"
+        },
+        {
+          "level": 2,
+          "text": "16.7 特殊化与极限"
+        },
+        {
+          "level": 2,
+          "text": "16.8 六种变式操作"
+        },
+        {
+          "level": 2,
+          "text": "16.9 反推流程"
+        },
+        {
+          "level": 2,
+          "text": "例题"
+        },
+        {
+          "level": 3,
+          "text": "例 16.1（仿射生成的中点弦）`[基础]`"
+        },
+        {
+          "level": 3,
+          "text": "例 16.2（配极生成定直线）`[中档]`"
+        },
+        {
+          "level": 3,
+          "text": "例 16.3（特殊化生成抛物线焦点弦）`[基础]`"
+        },
+        {
+          "level": 2,
+          "text": "习题"
+        },
+        {
+          "level": 3,
+          "text": "A 组"
+        },
+        {
+          "level": 3,
+          "text": "B 组"
+        },
+        {
+          "level": 3,
+          "text": "C 组"
+        },
+        {
+          "level": 2,
+          "text": "小结"
+        },
+        {
+          "level": 2,
+          "text": "全书结语"
+        }
+      ]
+    },
+    "60-附录A-速查.md": {
+      "chars": 7510,
+      "cn_chars": 1217,
+      "lines": 209,
+      "display_math_blocks": 6,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 A 结论速查"
+        },
+        {
+          "level": 2,
+          "text": "A.1 基本量"
+        },
+        {
+          "level": 2,
+          "text": "A.2 四个定义"
+        },
+        {
+          "level": 2,
+          "text": "A.3 焦点与弦"
+        },
+        {
+          "level": 2,
+          "text": "A.4 斜率"
+        },
+        {
+          "level": 2,
+          "text": "A.5 切线、切点弦、极线"
+        },
+        {
+          "level": 2,
+          "text": "A.6 定比与对合"
+        },
+        {
+          "level": 2,
+          "text": "A.7 参数与包络"
+        },
+        {
+          "level": 2,
+          "text": "A.8 两根化、夹角与共圆"
+        },
+        {
+          "level": 2,
+          "text": "A.9 结论分布总表"
+        }
+      ]
+    },
+    "61-附录B-符号表.md": {
+      "chars": 1175,
+      "cn_chars": 312,
+      "lines": 57,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 B 符号表"
+        },
+        {
+          "level": 2,
+          "text": "B.1 曲线与参数"
+        },
+        {
+          "level": 2,
+          "text": "B.2 点与线"
+        },
+        {
+          "level": 2,
+          "text": "B.3 射影与对合"
+        },
+        {
+          "level": 2,
+          "text": "B.4 书写约定"
+        }
+      ]
+    },
+    "62-附录C-射影结构.md": {
+      "chars": 2381,
+      "cn_chars": 1135,
+      "lines": 114,
+      "display_math_blocks": 3,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 C 射影结构"
+        },
+        {
+          "level": 2,
+          "text": "C.1 圆锥曲线就是射影直线的像"
+        },
+        {
+          "level": 2,
+          "text": "C.2 虚圆点：圆为什么特殊"
+        },
+        {
+          "level": 2,
+          "text": "C.3 为什么恰好五类问题"
+        },
+        {
+          "level": 2,
+          "text": "C.4 蝴蝶定理的证明"
+        },
+        {
+          "level": 2,
+          "text": "C.5 这些结论在正文里用到了哪几处"
+        }
+      ]
+    },
+    "63-附录D-失效条件.md": {
+      "chars": 2369,
+      "cn_chars": 982,
+      "lines": 93,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 D 失效条件与反例"
+        },
+        {
+          "level": 2,
+          "text": "D.1 层 4 的失效"
+        },
+        {
+          "level": 2,
+          "text": "D.2 层 2 的失效"
+        },
+        {
+          "level": 2,
+          "text": "D.3 层 1 的失效"
+        },
+        {
+          "level": 2,
+          "text": "D.4 层 0 的失效"
+        },
+        {
+          "level": 2,
+          "text": "D.5 变换的失效"
+        },
+        {
+          "level": 2,
+          "text": "D.6 反例本身也可能失效"
+        },
+        {
+          "level": 2,
+          "text": "D.7 三条核对规矩"
+        }
+      ]
+    },
+    "64-附录E-A组答案.md": {
+      "chars": 6508,
+      "cn_chars": 1010,
+      "lines": 150,
+      "display_math_blocks": 11,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 E A 组习题答案"
+        },
+        {
+          "level": 2,
+          "text": "E.1 答案"
+        },
+        {
+          "level": 3,
+          "text": "第 1 章"
+        },
+        {
+          "level": 3,
+          "text": "第 2 章"
+        },
+        {
+          "level": 3,
+          "text": "第 3 章"
+        },
+        {
+          "level": 3,
+          "text": "第 4 章"
+        },
+        {
+          "level": 3,
+          "text": "第 5 章"
+        },
+        {
+          "level": 3,
+          "text": "第 6 章"
+        },
+        {
+          "level": 3,
+          "text": "第 7 章"
+        },
+        {
+          "level": 3,
+          "text": "第 8 章"
+        },
+        {
+          "level": 3,
+          "text": "第 9 章"
+        },
+        {
+          "level": 3,
+          "text": "第 10 章"
+        },
+        {
+          "level": 3,
+          "text": "第 11 章"
+        },
+        {
+          "level": 3,
+          "text": "第 12 章"
+        },
+        {
+          "level": 3,
+          "text": "第 13 章"
+        },
+        {
+          "level": 3,
+          "text": "第 14 章"
+        },
+        {
+          "level": 3,
+          "text": "第 15 章"
+        },
+        {
+          "level": 3,
+          "text": "第 16 章"
+        }
+      ]
+    },
+    "65-附录F-B组答案.md": {
+      "chars": 9837,
+      "cn_chars": 1970,
+      "lines": 215,
+      "display_math_blocks": 24,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 F B 组答案"
+        },
+        {
+          "level": 2,
+          "text": "第 1 章"
+        },
+        {
+          "level": 2,
+          "text": "第 2 章"
+        },
+        {
+          "level": 2,
+          "text": "第 3 章"
+        },
+        {
+          "level": 2,
+          "text": "第 4 章"
+        },
+        {
+          "level": 2,
+          "text": "第 5 章"
+        },
+        {
+          "level": 2,
+          "text": "第 6 章"
+        },
+        {
+          "level": 2,
+          "text": "第 7 章"
+        },
+        {
+          "level": 2,
+          "text": "第 8 章"
+        },
+        {
+          "level": 2,
+          "text": "第 9 章"
+        },
+        {
+          "level": 2,
+          "text": "第 10 章"
+        },
+        {
+          "level": 2,
+          "text": "第 11 章"
+        },
+        {
+          "level": 2,
+          "text": "第 12 章"
+        },
+        {
+          "level": 2,
+          "text": "第 13 章"
+        },
+        {
+          "level": 2,
+          "text": "第 14 章"
+        },
+        {
+          "level": 2,
+          "text": "第 15 章"
+        },
+        {
+          "level": 2,
+          "text": "第 16 章"
+        }
+      ]
+    },
+    "66-附录G-C组答案.md": {
+      "chars": 8178,
+      "cn_chars": 1455,
+      "lines": 240,
+      "display_math_blocks": 41,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 G C 组答案"
+        },
+        {
+          "level": 2,
+          "text": "第 1 章"
+        },
+        {
+          "level": 2,
+          "text": "第 2 章"
+        },
+        {
+          "level": 2,
+          "text": "第 3 章"
+        },
+        {
+          "level": 2,
+          "text": "第 4 章"
+        },
+        {
+          "level": 2,
+          "text": "第 5 章"
+        },
+        {
+          "level": 2,
+          "text": "第 6 章"
+        },
+        {
+          "level": 2,
+          "text": "第 7 章"
+        },
+        {
+          "level": 2,
+          "text": "第 8 章"
+        },
+        {
+          "level": 2,
+          "text": "第 9 章"
+        },
+        {
+          "level": 2,
+          "text": "第 10 章"
+        },
+        {
+          "level": 2,
+          "text": "第 11 章"
+        },
+        {
+          "level": 2,
+          "text": "第 12 章"
+        },
+        {
+          "level": 2,
+          "text": "第 13 章"
+        },
+        {
+          "level": 2,
+          "text": "第 14 章"
+        },
+        {
+          "level": 2,
+          "text": "第 15 章"
+        },
+        {
+          "level": 2,
+          "text": "第 16 章"
+        },
+        {
+          "level": 2,
+          "text": "答案索引"
+        }
+      ]
+    },
+    "67-附录H-题库方法索引.md": {
+      "chars": 12383,
+      "cn_chars": 4687,
+      "lines": 343,
+      "display_math_blocks": 0,
+      "formula_tags": [],
+      "numbered_conclusions": [],
+      "examples": [],
+      "exercise_counts": {},
+      "exercise_nums": [],
+      "figure_refs": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "附录 H 题库—方法索引"
+        },
+        {
+          "level": 2,
+          "text": "H.1 审计说明"
+        },
+        {
+          "level": 2,
+          "text": "H.2 分章统计"
+        },
+        {
+          "level": 2,
+          "text": "H.3 逐题索引"
+        },
+        {
+          "level": 3,
+          "text": "第 1 章"
+        },
+        {
+          "level": 3,
+          "text": "第 2 章"
+        },
+        {
+          "level": 3,
+          "text": "第 3 章"
+        },
+        {
+          "level": 3,
+          "text": "第 4 章"
+        },
+        {
+          "level": 3,
+          "text": "第 5 章"
+        },
+        {
+          "level": 3,
+          "text": "第 6 章"
+        },
+        {
+          "level": 3,
+          "text": "第 7 章"
+        },
+        {
+          "level": 3,
+          "text": "第 8 章"
+        },
+        {
+          "level": 3,
+          "text": "第 9 章"
+        },
+        {
+          "level": 3,
+          "text": "第 10 章"
+        },
+        {
+          "level": 3,
+          "text": "第 11 章"
+        },
+        {
+          "level": 3,
+          "text": "第 12 章"
+        },
+        {
+          "level": 3,
+          "text": "第 13 章"
+        },
+        {
+          "level": 3,
+          "text": "第 14 章"
+        },
+        {
+          "level": 3,
+          "text": "第 15 章"
+        },
+        {
+          "level": 3,
+          "text": "第 16 章"
+        },
+        {
+          "level": 2,
+          "text": "H.4 审计结论"
+        },
+        {
+          "level": 2,
+          "text": "H.5 重点题目的方法链（抽样）"
+        },
+        {
+          "level": 2,
+          "text": "H.6 新增方法与正文入口"
+        }
+      ]
+    }
+  },
+  "totals": {
+    "files": 34,
+    "chars": 283831,
+    "cn_chars": 77382,
+    "display_math_blocks": 852,
+    "formula_tags": 42,
+    "numbered_conclusions": 50,
+    "examples": 66,
+    "exercises": 119,
+    "figures_refs": 15
+  }
+}

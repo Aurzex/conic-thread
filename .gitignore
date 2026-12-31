@@ -10,3 +10,12 @@ build/book.html
 # Python 缓存
 __pycache__/
 *.pyc
+
+# 参考资料（大体积扫描 PDF）与本地设计插件参考，不进版本库
+参考资料/
+设计参考/
+
+# 临时预览目录
+样例/_preview/
+build/refscan_tmp/
+build/refprev_tmp/

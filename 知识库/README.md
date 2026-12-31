@@ -12,15 +12,15 @@ cd /home/aurzex/项目/圆锥曲线教程
 # 1. 看格式是否正常（唯一的结构校验工具）
 python3 tools/mdcheck.py *.md
 
-# 2. 重新生成 PDF 与 HTML
+# 2. 校验编号引用、答案覆盖与附录 H/G 索引
+python3 tools/check_refs.py
+
+# 3. 重新生成 PDF 与 HTML（两遍构建）
 cd build
 export PUPPETEER_CACHE_DIR="$PWD/.puppeteer"
-node build.mjs     # → .preview.html
-node print.mjs     # → ../圆锥曲线教程.pdf
-cd ..
-
-# 3. 把 HTML 归档
-cp .preview.html build/book.html && rm -f .preview.html
+node build.mjs && node print.mjs      # 第一遍
+python3 ../tools/toc_pages.py         # 回填 34 条目录页码
+node build.mjs && node print.mjs      # 第二遍
 ```
 
 构建一次约 3 分钟，主要时间花在 Chromium 打印上。
@@ -55,4 +55,4 @@ cp .preview.html build/book.html && rm -f .preview.html
 
 ## 项目一句话
 
-一本 5 万余字的中文圆锥曲线教程，核心主张是「解圆锥曲线题，就是把未知量的个数降到刚好够用为止」。面向高考 120→140、强基与联赛一试。
+一本约 7.7 万字、16 章 + 附录 A–H 的中文圆锥曲线教程，题库 188 题（69 例题 + 119 习题），核心主张是「解圆锥曲线题，就是把未知量的个数降到刚好够用为止」。面向高考 120→140、强基与联赛一试。
