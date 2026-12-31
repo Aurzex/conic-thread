@@ -21,3 +21,4 @@ build/refscan_tmp/
 build/refprev_tmp/
 
 _migrate/
+_tmp/

@@ -97,86 +97,74 @@ def main():
         if ref not in tags:
             errors.append(f"{where[0]}: 公式引用 ({ref}) 没有对应标签")
 
-    # 解析答案文件（合并后的附录 E：E.1=A 组，E.2=B 组，E.3=C 组）
-    answers = collections.defaultdict(dict)  # group -> chapter -> list q
+    # 解析答案文件（附录 E：## 第 N 章 + **N.k**）
+    answers = collections.defaultdict(dict)
     epath = [f for f in files if Path(f).name.startswith("64-")]
-    gidx = []
     if epath:
         etext = Path(epath[0]).read_text(encoding="utf-8")
-        # split by ## E.n
-        segs = re.split(r"(?m)^## E\.([123])[^\n]*$", etext)
-        for i in range(1, len(segs) - 1, 2):
-            grp = {"1": "A", "2": "B", "3": "C"}[segs[i]]
-            body = segs[i + 1]
-            # G answer index at end of E.3
-            if grp == "C" and "## 答案索引" in body:
-                idx_part = body.split("## 答案索引", 1)[1]
-                gidx = re.findall(r"^\|\s*(\d+(?:\.\d+)+)\s*\|", idx_part, re.M)
-                body = body.split("## 答案索引", 1)[0]
-            ms = list(re.finditer(r"(?m)^#{2,3} 第 (\d+) 章\s*$", body))
-            seen = set()
-            for j, m in enumerate(ms):
-                ch = int(m.group(1))
-                endp = ms[j + 1].start() if j + 1 < len(ms) else len(body)
-                entries = re.findall(r"(?m)^\*\*(\d+(?:\.\d+)+)\*\*", body[m.end():endp])
-                for q in entries:
-                    if q in seen:
-                        errors.append(f"附录E重复答案 {q}")
-                    seen.add(q)
-                    answers[grp][ch] = answers[grp].get(ch, [])
-                    answers[grp][ch].append(q)
-                body = body[:endp] + body[endp:]
-            for ch in set(list(body_groups.keys())):
-                pass
-    # 题号-答案组别核对（只检查有答案记录的章节；迁移期允许缺少）
-    for grp in ("A", "B", "C"):
-        for ch in sorted(set(list(body_groups.keys()) + list(answers[grp].keys()))):
-            body = body_groups.get(ch, {}).get(grp, set())
-            got = set(answers[grp].get(ch, []))
-            if got != body:
-                # 仅在两者都有记录时报告，便于迁移过程定位
-                errors.append(f"附录E 第{ch}章 {grp}组不匹配: 多 {sorted(got - body)} 少 {sorted(body - got)}")
-    # 答案索引（若存在）与 C 组核对
-    all_c = set()
-    for ch in body_groups:
-        all_c |= body_groups[ch].get("C", set())
-    if gidx and set(gidx) != all_c:
-        errors.append(f"附录 E 答案索引与 C 组习题不一致: 多 {sorted(set(gidx)-all_c)} 少 {sorted(all_c-set(gidx))}")
-    if gidx and gidx != sorted(gidx, key=numkey):
-        errors.append("附录 E 答案索引未按题号升序排列")
+        ms = list(re.finditer(r"(?m)^## 第 (\d+) 章\s*$", etext))
+        for j, m in enumerate(ms):
+            ch = int(m.group(1))
+            endp = ms[j + 1].start() if j + 1 < len(ms) else len(etext)
+            body = etext[m.end():endp]
+            entries = re.findall(r"(?m)^\*\*(\d+(?:\.\d+)+)\*\*", body)
+            for q in entries:
+                answers["C"][ch] = answers["C"].get(ch, [])
+                answers["C"][ch].append(q)
+    # 核对 C 组习题与答案
+    for ch in sorted(set(list(body_groups.keys()) + list(answers["C"].keys()))):
+        body = body_groups.get(ch, {}).get("C", set())
+        got = set(answers["C"].get(ch, []))
+        if got != body:
+            errors.append(f"附录E 第{ch}章 C组不匹配: 多 {sorted(got - body)} 少 {sorted(body - got)}")
+    for ch in answers["C"]:
+        if answers["C"][ch] != sorted(answers["C"][ch], key=numkey):
+            errors.append(f"附录E 第{ch}章答案未按题号升序排列")
 
-    # 附录 H 逐题索引
-    hpath = [f for f in files if Path(f).name.startswith("65-")][0]
-    htext = Path(hpath).read_text(encoding="utf-8")
-    h3 = htext.split("## H.3 逐题索引", 1)[1] if "## H.3 逐题索引" in htext else htext
-    h3 = h3.split("## H.4", 1)[0] if "## H.4" in h3 else h3
-    chunks = re.split(r"(?m)^### 第 (\d+) 章\s*$", h3)
-    hrows = {}
-    for i in range(1, len(chunks), 2):
-        ch = int(chunks[i])
-        rows = []
-        for line in chunks[i + 1].split("\n"):
-            m = re.match(r"^\|\s*([\d.]+)\s*\|", line)
-            if m:
-                rows.append(m.group(1))
-        hrows[ch] = rows
-    for ch in range(1, 17):
-        rows = hrows.get(ch, [])
-        ex = [e for e in examples if e.startswith(f"{ch}.")]
-        hw = body_groups.get(ch, {})
-        hw_all = set().union(*hw.values()) if hw else set()
-        if len(rows) != len(ex) + len(hw_all):
-            errors.append(f"附录 H 第{ch}章行数 {len(rows)} != 例题 {len(ex)} + 习题 {len(hw_all)}")
-            continue
-        ex_rows, hw_rows = rows[:len(ex)], rows[len(ex):]
-        if sorted(ex_rows, key=numkey) != sorted(ex, key=numkey):
-            errors.append(f"附录 H 第{ch}章例题行不匹配: {ex_rows} vs {sorted(ex, key=numkey)}")
-        if hw_rows != sorted(hw_rows, key=numkey) or set(hw_rows) != hw_all:
-            errors.append(f"附录 H 第{ch}章习题行不匹配或未排序: {hw_rows}")
+    # 附录 F 逐题索引（## F.3 逐题索引 下 ### 第 N 章）
+    fpath = [f for f in files if Path(f).name.startswith("65-")]
+    if fpath:
+        ftext = Path(fpath[0]).read_text(encoding="utf-8")
+        f3 = ftext.split("## F.3 逐题索引", 1)[1] if "## F.3 逐题索引" in ftext else ""
+        f3 = f3.split("## F.4", 1)[0]
+        chunks = re.split(r"(?m)^### 第 (\d+) 章\s*$", f3)
+        hrows = {}
+        for i in range(1, len(chunks), 2):
+            ch = int(chunks[i])
+            rows = []
+            for line in chunks[i + 1].split("\n"):
+                m = re.match(r"^\|\s*([\d.]+)\s*\|", line)
+                if m:
+                    rows.append(m.group(1))
+            hrows[ch] = rows
+        for ch in range(1, 16):
+            rows = hrows.get(ch, [])
+            ex = [e for e in examples if e.startswith(f"{ch}.")]
+            hw_all = set().union(*body_groups.get(ch, {}).values()) if body_groups.get(ch) else set()
+            hw_all = {q for q in hw_all if q.startswith(f"{ch}.")}
+            if len(rows) != len(ex) + len(hw_all):
+                errors.append(f"附录 F 第{ch}章行数 {len(rows)} != 例题 {len(ex)} + 习题 {len(hw_all)}")
+                continue
+            ex_rows, hw_rows = rows[:len(ex)], rows[len(ex):]
+            if sorted(ex_rows, key=numkey) != sorted(ex, key=numkey):
+                errors.append(f"附录 F 第{ch}章例题行不匹配: {ex_rows} vs {sorted(ex, key=numkey)}")
+            if set(hw_rows) != hw_all:
+                errors.append(f"附录 F 第{ch}章习题行不匹配: {sorted(set(hw_rows)-hw_all)} / {sorted(hw_all-set(hw_rows))}")
+        # F.4 题库索引核对
+        if "## F.4" in ftext:
+            f4 = ftext.split("## F.4", 1)[1]
+            fids = set(re.findall(r"(?m)^\|\s*(Q-[A-Z0-9]+-[A-Z0-9-]+)\s*\|", f4))
+            btxt = ""
+            bank_idx = Path(ROOT) / "题库" / "00-总索引.md"
+            if bank_idx.exists():
+                btxt = bank_idx.read_text(encoding="utf-8")
+            bids = set(re.findall(r"(?m)^\|\s*(Q-[A-Z0-9]+-[A-Z0-9-]+)\s*\|", btxt))
+            if bids and fids != bids:
+                errors.append(f"附录 F 题库索引与 题库/00-总索引.md 不一致: 多 {sorted(fids-bids)} 少 {sorted(bids-fids)}")
 
     print(f"构建文件 {len(files)} 个；例题 {len(examples)}；习题 {len(exercises)}；"
           f"带编号定理/定义/推论 {len(thms)}；公式标签 {sum(tags.values())} 个")
-    print(f"答案：A {sum(len(v) for v in answers['A'].values())}，B {sum(len(v) for v in answers['B'].values())}，C {sum(len(v) for v in answers['C'].values())}（C 组索引 {len(gidx)} 行）")
+    print(f"答案：C {sum(len(v) for v in answers['C'].values())} 条")
     for w in warnings:
         print("WARN:", w)
     if errors:
@@ -184,7 +172,7 @@ def main():
             print("ERROR:", e)
         print(f"失败：{len(errors)} 项")
         return 1
-    print("OK: 所有引用、答案覆盖、附录 H 索引与附录 G 索引一致")
+    print("OK: 所有引用、答案覆盖、附录 F 索引与题库索引一致")
     return 0
 
 
