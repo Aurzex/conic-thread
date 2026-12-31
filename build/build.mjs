@@ -7,6 +7,7 @@ import katex from 'katex';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
+const BOOK_CSS = fs.readFileSync(path.join(__dirname, 'book.css'), 'utf8');
 
 // ---------- 章目顺序 ----------
 const files = fs.readdirSync(ROOT)
@@ -77,12 +78,55 @@ function escapeHtml(s) {
   return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
 }
 
+// ---------- 轻量容器语法：::: kind 标题 ... ::: ----------
+function renderWithBoxes(src) {
+  const lines = src.split('\n');
+  const out = [];
+  let buf = [];
+  const flush = () => { if (buf.length) { out.push(md.render(buf.join('\n'))); buf = []; } };
+  let i = 0;
+  while (i < lines.length) {
+    const line = lines[i];
+    const open = line.match(/^:::\s*([a-zA-Z][\w-]*)(?:\s+(.*))?$/);
+    if (open && !/^:::\s*$/.test(line)) {
+      flush();
+      const kind = open[1].toLowerCase();
+      const title = (open[2] || '').trim();
+      let depth = 1;
+      const inner = [];
+      i++;
+      while (i < lines.length) {
+        const l = lines[i];
+        if (/^:::\s*$/.test(l)) { depth--; if (depth === 0) { i++; break; } }
+        else if (/^:::\s*[a-zA-Z][\w-]*/.test(l)) { depth++; }
+        inner.push(l); i++;
+      }
+      if (kind === 'figure') {
+        const id = title.split(/\s+/)[0];
+        const figFile = path.join(ROOT, 'figures', `${id}.html`);
+        if (fs.existsSync(figFile)) out.push(fs.readFileSync(figFile, 'utf8'));
+        else {
+          const svgFile = path.join(ROOT, 'figures', `${id}.svg`);
+          if (fs.existsSync(svgFile)) out.push(`<figure class="diagram"><img src="figures/${id}.svg" alt="${escapeHtml(title)}"></figure>`);
+          else { console.warn('缺图:', id); out.push(`<div class="box box-note">缺图：${escapeHtml(id)}</div>`); }
+        }
+        continue;
+      }
+      const innerHtml = renderWithBoxes(inner.join('\n'));
+      const titleHtml = title ? `<div class="box-title">${md.renderInline(title)}</div>` : '';
+      out.push(`<div class="box box-${kind}">${titleHtml}${innerHtml}</div>`);
+    } else { buf.push(line); i++; }
+  }
+  flush();
+  return out.join('\n');
+}
+
 // ---------- 合并 ----------
 const parts = [];
 const toc = [];
 for (const f of files) {
   const raw = fs.readFileSync(path.join(ROOT, f), 'utf8');
-  const html = md.render(raw);
+  const html = renderWithBoxes(raw);
   // 抓取标题做目录
   for (const m of raw.matchAll(/^(#{1})\s+(.+)$/gm)) {
     const text = m[2].replace(/\$([^$]+)\$/g, (_, x) => x).replace(/`/g, '').trim();
@@ -114,46 +158,7 @@ const html = `<!DOCTYPE html>
 <title>圆锥曲线教程</title>
 <link rel="stylesheet" href="${toFileUrl(path.join(__dirname, 'node_modules/katex/dist/katex.min.css'))}">
 <style>
-  :root { --ink:#1a1a1a; --dim:#555; --line:#d8d8d8; }
-  @page { size: A4; margin: 11mm 11mm 13mm; }
-  html { -webkit-print-color-adjust: exact; }
-  body {
-    font-family: "Noto Sans CJK SC","Source Han Sans SC","WenQuanYi Zen Hei","Microsoft YaHei",system-ui,sans-serif;
-    color: var(--ink); font-size: 7.55pt; line-height: 1.31; margin: 0;
-  }
-  section.doc { page-break-before: auto; }
-  h1 { font-size: 12.5pt; line-height: 1.2; margin: 4mm 0 2.8mm; padding-bottom: 1.6mm; border-bottom: 1.6px solid var(--ink); page-break-after: avoid; }
-  section.doc:first-of-type h1 { margin-top: 0; }
-  h2 { font-size: 9.6pt; line-height: 1.26; margin: 3.2mm 0 1.3mm; page-break-after: avoid; }
-  h3 { font-size: 8.7pt; line-height: 1.24; margin: 2.4mm 0 0.9mm; page-break-after: avoid; }
-  p { margin: 0 0 0.95mm; }
-  blockquote { margin: 1.5mm 0; padding: 0.6mm 0 0.6mm 2.6mm; border-left: 2.4px solid var(--line); color: var(--dim); }
-  blockquote p:last-child { margin-bottom: 0; }
-  ul, ol { margin: 1.2mm 0; padding-left: 6mm; }
-  li { margin: 0.3mm 0; }
-  table { border-collapse: collapse; width: 100%; margin: 1.2mm 0; font-size: 7.0pt; line-height: 1.26; page-break-inside: avoid; }
-  th, td { border: 1px solid var(--line); padding: 0.7mm 1.2mm; text-align: left; vertical-align: top; }
-  th { background: #f4f4f4; font-weight: 600; }
-  img { max-width: 100%; max-height: 60mm; display: block; margin: 2mm auto; }
-  hr { border: 0; border-top: 1px solid var(--line); margin: 2.2mm 0; }
-  code { font-family: ui-monospace,"DejaVu Sans Mono",monospace; font-size: 7.6pt; background: #f4f4f4; padding: 0.2mm 0.9mm; border-radius: 2px; }
-  pre { background: #f6f6f6; padding: 2mm; overflow-x: auto; page-break-inside: avoid; font-size: 7.6pt; }
-  pre code { background: none; padding: 0; }
-  .math-block { margin: 1.1mm 0; text-align: center; page-break-inside: avoid; }
-  .math-err { color: #b00; }
-  .toc { page-break-after: always; }
-  .toc h1 { border: none; }
-  .toc ul { list-style: none; padding: 0; margin: 0; font-size: 9pt; line-height: 1.6; }
-  .toc li { padding: 0; display: flex; align-items: baseline; }
-  .toc li a.tl { display: flex; flex: 1 1 auto; align-items: baseline; color: inherit; text-decoration: none; }
-  .toc li .tt { flex: 0 1 auto; }
-  .toc li .dots { flex: 1 1 auto; border-bottom: 1px dotted #c8c8c8; margin: 0 1.2mm 1.1mm; min-width: 4mm; }
-  .toc li .pg { flex: 0 0 auto; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .toc li.part { font-weight: 700; font-size: 9.6pt; margin-top: 2.2mm; }
-  .toc li.front { font-weight: 700; font-size: 9.6pt; }
-  .toc li.chap .tt, .toc li.app .tt { padding-left: 5mm; }
-  .katex { font-size: 1.0em; }
-  .katex-display { margin: 0.8mm 0; }
+${BOOK_CSS}
 </style>
 </head>
 <body>

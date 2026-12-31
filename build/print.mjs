@@ -35,13 +35,13 @@ await page.pdf({
   outline: true,
   displayHeaderFooter: true,
   headerTemplate: '<div></div>',
-  footerTemplate: `<div style="width:100%;font-size:7pt;color:#999;
-      padding:0 11mm;display:flex;justify-content:space-between;
-      font-family:'Noto Sans CJK SC',sans-serif;">
+  footerTemplate: `<div style="width:100%;font-size:7pt;color:#5d665d;
+      padding:0 18mm;display:flex;justify-content:space-between;
+      font-family:'Noto Sans CJK SC',sans-serif;letter-spacing:.04em;">
       <span>圆锥曲线教程</span>
       <span class="pageNumber"></span>
     </div>`,
-  margin: { top: '11mm', bottom: '13mm', left: '11mm', right: '11mm' },
+  margin: { top: '16mm', bottom: '18mm', left: '18mm', right: '18mm' },
 });
 
 await browser.close();

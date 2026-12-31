@@ -81,6 +81,8 @@ def check(path):
             i += 1
 
     prev, infence = 0, False
+    box_depth = 0
+    box_open_line = None
     for n, l in enumerate(lines, 1):
         if l.strip().startswith("```"):
             infence = not infence
@@ -92,6 +94,30 @@ def check(path):
             if prev and lv > prev + 1:
                 errs.append(f"第 {n} 行标题跳级 H{prev} → H{lv}")
             prev = lv
+        # ::: 容器检查
+        if re.match(r"^:::\s*$", l):
+            if box_depth == 0:
+                errs.append(f"第 {n} 行出现多余的 ::: 关闭")
+            else:
+                box_depth -= 1
+        else:
+            mo = re.match(r"^:::\s*([a-zA-Z][\w-]*)(?:\s+(.*))?$", l)
+            if mo:
+                if box_depth == 0:
+                    box_open_line = n
+                box_depth += 1
+                kind = mo.group(1).lower()
+                title = (mo.group(2) or "").strip()
+                if kind == "figure":
+                    fid = title.split()[0] if title else ""
+                    if not fid:
+                        errs.append(f"第 {n} 行 figure 容器缺少 id")
+                    else:
+                        import os
+                        if not (os.path.exists(os.path.join("figures", fid + ".html")) or os.path.exists(os.path.join("figures", fid + ".svg"))):
+                            errs.append(f"第 {n} 行 figure 缺少文件 figures/{fid}.html 或 .svg")
+    if box_depth != 0:
+        errs.append(f"::: 容器未闭合（最后打开行 {box_open_line}，剩余深度 {box_depth}）")
     return errs
 
 
