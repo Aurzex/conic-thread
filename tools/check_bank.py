@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
-"""题库检查：结构、字段、题号唯一、方法编号存在、索引一致。题库未建时默认跳过（--require 则失败）。"""
-import argparse, json, os, re, sys
+"""题库检查：结构、字段、题号唯一、方法编号存在、全量题录计数与索引一致。"""
+import argparse, os, re, sys, glob
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANK = os.path.join(ROOT, '题库')
 
@@ -11,29 +11,54 @@ def main():
     if not os.path.isdir(BANK):
         print('题库目录尚未建立：题库/')
         return 1 if args.require else 0
-    required = ['README.md', '00-总索引.md', '90-覆盖审计.md', '91-排除清单.md']
+    required = ['README.md', '00-总索引.md', '90-覆盖审计.md', '91-排除清单.md', '04-全量题录/README.md']
     errs = []
     for f in required:
         if not os.path.exists(os.path.join(BANK, f)):
             errs.append(f'缺少 {f}')
-    # 检查 00-总索引 方法编号与题号唯一性（轻量）
+    # 精编题定义（## Q-...）
+    full = set()
+    for path in glob.glob(os.path.join(BANK, '**', '*.md'), recursive=True):
+        if '04-全量题录' in path or os.path.basename(path) in ('00-总索引.md','README.md'):
+            continue
+        for m in re.finditer(r'(?m)^##\s+(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)', open(path, encoding='utf-8').read()):
+            if m.group(1) in full:
+                errs.append(f'精编题号重复: {m.group(1)}')
+            full.add(m.group(1))
+    # 全量题录行
+    cat = set(); cat_rows = 0
+    for path in sorted(glob.glob(os.path.join(BANK, '04-全量题录', '0*.md'))):
+        ids = re.findall(r'(?m)^\|\s*(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)\s*\|', open(path, encoding='utf-8').read())
+        cat_rows += len(ids)
+        if len(ids) != len(set(ids)):
+            errs.append(f'{os.path.basename(path)} 题录编号重复')
+        cat |= set(ids)
+    # 总索引行（精编表）
     idx = os.path.join(BANK, '00-总索引.md')
     ids = []
     if os.path.exists(idx):
         s = open(idx, encoding='utf-8').read()
-        ids = re.findall(r'(?m)^\|\s*(Q-[A-Z0-9]+-[A-Z0-9-]+)\s*\|', s)
+        ids = re.findall(r'(?m)^\|\s*(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)\s*\|', s)
         dup = {x for x in ids if ids.count(x) > 1}
         if dup: errs.append('总索引题号重复: ' + ', '.join(sorted(dup)))
-    # 检查方法目录中的 M 编号
-    cat = os.path.join(ROOT, '知识库', '13-v7全篇排布方案.md')
-    valid_methods = set()
-    if os.path.exists(cat):
-        valid_methods = set(re.findall(r'\bM\d{2}\b', open(cat, encoding='utf-8').read()))
-    if os.path.exists(idx) and valid_methods:
-        used = set(re.findall(r'\bM\d{2}\b', open(idx, encoding='utf-8').read()))
-        bad = used - valid_methods
-        if bad: errs.append('总索引出现未知方法编号: ' + ', '.join(sorted(bad)))
-    print(f'题库检查：{len(ids)} 条题号引用；方法目录 {len(valid_methods)} 个 M 编号')
+        # 总索引中的精编行应与精编定义一致
+        if set(ids) != full:
+            errs.append(f'总索引精编题号与各题文件不一致: 多 {sorted(set(ids)-full)} 少 {sorted(full-set(ids))}')
+    # 方法编号合法性（知识库 13 的 M 目录）
+    catfile = os.path.join(ROOT, '知识库', '13-v7全篇排布方案.md')
+    valid = set()
+    if os.path.exists(catfile):
+        valid = set(re.findall(r'\bM\d{2}\b', open(catfile, encoding='utf-8').read()))
+    if valid:
+        used = set()
+        for path in [idx] + sorted(glob.glob(os.path.join(BANK, '04-全量题录', '0*.md'))):
+            if os.path.exists(path):
+                used |= set(re.findall(r'\bM\d{2}\b', open(path, encoding='utf-8').read()))
+        bad = used - valid
+        if bad: errs.append('题号索引出现未知方法编号: ' + ', '.join(sorted(bad)))
+    total = len(full | cat)
+    overlap = len(full & cat)
+    print(f'题库检查：精编 {len(full)} 道 + 题录行 {cat_rows} 行（新增题录 {len(cat-full)} 道，重合 {overlap} 道）= 唯一题号 {total} 道；方法目录 {len(valid)} 个 M 编号')
     if errs:
         for e in errs: print('  -', e)
         return 1

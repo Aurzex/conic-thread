@@ -76,22 +76,39 @@ const reflectPoint = (p, l1, l2) => { const d=[l2[0]-l1[0],l2[1]-l1[1]]; const t
 }
 // 4. Dandelin 双球（简化轴截面）
 {
-  const html=createFigure({id:'dandelin',viewBox:'0 0 660 420',caption:'图 4　Dandelin 双球的轴截面：两球与圆锥相切并与截面相切，切点 F₁、F₂ 为椭圆焦点。',alt:'圆锥轴截面上两个内切球与截面的切点给出椭圆焦点'},ctx=>{
-    const apex=[330,30];
-    // cone sides
-    ctx.line(apex[0],apex[1],190,390,'fig-curve'); ctx.line(apex[0],apex[1],470,390,'fig-curve');
-    // cut line (ellipse in section) slanted
-    ctx.line(185,250,475,330,'fig-chord');
-    // two circles tangent to cone sides and cut line (schematic)
-    const circles=[[295,135,62],[360,265,80]];
-    for(const [cx,cy,r] of circles){ ctx.raw(`<circle class="fig-aux" cx="${cx}" cy="${cy}" r="${r}" fill="none"/>`); }
-    // tangent points on cut line (foci)
-    const F1=[270,262], F2=[400,305];
-    ctx.dot(F1[0],F1[1],'fig-dot-accent',3.6); ctx.dot(F2[0],F2[1],'fig-dot-accent',3.6);
-    ctx.label(F1[0]-8,F1[1]+18,'F_1',{anchor:'end'}); ctx.label(F2[0]+8,F2[1]+18,'F_2',{anchor:'start'});
-    ctx.plain(330,22,'圆锥顶点',{anchor:'center',cls:'fig-note'});
-    ctx.plain(200,230,'截面',{anchor:'end',cls:'fig-note'});
-    ctx.plain(470,118,'Dandelin 球（轴截面圆）',{anchor:'start',cls:'fig-note'});
+  const html=createFigure({id:'dandelin',viewBox:'0 0 660 460',caption:'图 4　Dandelin 双球的轴截面：两个内切圆分别与圆锥两侧及截面相切，切点 F₁、F₂ 为椭圆焦点。',alt:'圆锥轴截面上两个内切球与截面的切点给出椭圆焦点'},ctx=>{
+    const ax=330, ay=35, tanA=Math.tan(30*D), sinA=0.5;
+    // 圆锥两侧（轴截面；半顶角 30°）
+    const yBot=445;
+    ctx.line(ax,ay,ax-(yBot-ay)*tanA,yBot,'fig-curve');
+    ctx.line(ax,ay,ax+(yBot-ay)*tanA,yBot,'fig-curve');
+    // 轴（虚线）
+    ctx.raw(`<line class="fig-axis" x1="${ax}" y1="${ay}" x2="${ax}" y2="${yBot}" stroke-dasharray="5 5" opacity=".55"/>`);
+    // 截面：Y=H+sX（X=x-ax,Y=y-ay），与两侧相交
+    const s=0.35, H=120;
+    const norm=Math.hypot(1,s);
+    const yL=H/(1+s*tanA), yR=H/(1-s*tanA);
+    const xL=-yL*tanA, xR=yR*tanA;
+    ctx.line(ax+xL-42, ay+H+s*(xL-42), ax+xR+42, ay+H+s*(xR+42), 'fig-chord');
+    // 两个内切圆的圆心在轴上，距顶点 c，半径 r=c sin(alpha)，且与截面相切
+    const c1=H/(1+sinA*norm), c2=H/(1-sinA*norm);
+    const r1=c1*sinA, r2=c2*sinA;
+    for (const [c,r] of [[c1,r1],[c2,r2]]) {
+      ctx.raw(`<circle class="fig-aux" cx="${ax}" cy="${ay+c}" r="${r}" fill="none"/>`);
+    }
+    // 切点（两圆与截面的切点，即椭圆焦点）：垂足投影
+    const foot=(c)=>{
+      const val=H-c, X=-s*val/(1+s*s), Y=c+val/(1+s*s);
+      return [ax+X, ay+Y];
+    };
+    const F1=foot(c1), F2=foot(c2);
+    ctx.dot(F1[0],F1[1],'fig-dot-accent',3.8);
+    ctx.dot(F2[0],F2[1],'fig-dot-accent',3.8);
+    ctx.label(F1[0]-8,F1[1]-10,'F_1',{anchor:'end'});
+    ctx.label(F2[0]+8,F2[1]+16,'F_2',{anchor:'start'});
+    ctx.plain(ax,20,'圆锥顶点',{anchor:'center',cls:'fig-note'});
+    ctx.plain(ax+xL-54, ay+H+s*(xL-54)+14,'截面',{anchor:'end',cls:'fig-note'});
+    ctx.plain(ax+150, ay+c1-10,'Dandelin 球（轴截面圆）',{anchor:'start',cls:'fig-note'});
   });
   writeFigure(path.join(OUT,'dandelin.html'),html);
 }
