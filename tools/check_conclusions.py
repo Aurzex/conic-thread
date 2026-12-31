@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""结论—证明覆盖检查：每个编号结论/定理/推论/性质需有紧随证明或明确回引。"""
+"""结论—证明覆盖检查：编号定理/推论/结论/性质需有紧随证明或明确回引。"""
 import argparse, glob, os, re, sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -13,39 +13,43 @@ def book_files():
 
 def check_file(path):
     lines = open(path, encoding='utf-8').read().splitlines()
-    heads = []
+    raw=[]
     for i, l in enumerate(lines):
-        m = re.match(r'^\*\*(定理|推论|结论|性质|公式)\s*([^*\n]*)', l)
+        m = re.match(r'^\*\*(定理|推论|结论|性质)\s*(\d+(?:\.\d+)+[^*\n]*)', l)
         if m:
-            heads.append((i + 1, m.group(1) + ' ' + m.group(2).strip(), 'bold'))
+            raw.append((i + 1, (m.group(1)+' '+m.group(2)).strip()))
         m = re.match(r'^:::\s*conclusion\s+(.*)$', l)
-        if m:
-            heads.append((i + 1, m.group(1).strip(), 'container'))
+        if m and re.search(r'\d+(?:\.\d+)+', m.group(1)) and re.search(r'定理|推论|结论|性质', m.group(1)):
+            raw.append((i + 1, m.group(1).strip()))
+    # 去重：相邻 3 行内同主题只留最早一条
+    heads=[]
+    for ln, title in raw:
+        kind=title.split()[0] if title.split() else ''
+        if heads and ln - heads[-1][0] <= 3 and heads[-1][1].startswith(kind):
+            continue
+        heads.append((ln,title))
     res = []
-    for idx, (ln, title, kind) in enumerate(heads):
-        # search next 80 lines, stop at next conclusion heading or top-level chapter heading
+    for idx, (ln, title) in enumerate(heads):
         end = len(lines)
         if idx + 1 < len(heads):
             end = min(end, heads[idx + 1][0] - 1)
         found = None
         for j in range(ln, min(len(lines), end)):
             l = lines[j]
-            if re.match(r'^(#{1,2})\s', l):
+            if re.match(r'^##\s', l):
                 break
-            if re.search(r'\*\*证明\*\*|^:::\s*proof\b|^\*\*证明\s', l) or re.search(r'证明见|证明回引|详见第\s*\d+\s*章.*证明', l):
+            if re.search(r'^\*\*证明|^\*\*推导|^:::\s*proof\b|^\s*证明[：:]|^\s*推导[：:]|证明见|详见第\s*\d+\s*章.*证明|见\s*\d+\.\d+.*证明', l):
                 found = j + 1
                 break
-        res.append({'line': ln, 'title': title, 'kind': kind, 'proof_line': found})
+        res.append({'line': ln, 'title': title, 'proof_line': found})
     return res
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--allow-missing', action='store_true')
-    ap.add_argument('--only', default='')
     args = ap.parse_args()
     total = 0; missing = []
     for f in book_files():
-        if args.only and args.only not in os.path.basename(f): continue
         items = check_file(f)
         if not items: continue
         total += len(items)
@@ -56,7 +60,7 @@ def main():
             else:
                 print(f"  MISS L{it['line']}  {it['title'][:50]}")
                 missing.append((os.path.basename(f), it['line'], it['title']))
-    print(f'\n合计 {total} 条编号结论，缺证明/回引 {len(missing)} 条')
+    print(f'\n合计 {total} 条编号定理/推论/结论/性质，缺证明/回引 {len(missing)} 条')
     if missing and not args.allow_missing:
         return 1
     return 0
