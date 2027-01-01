@@ -291,14 +291,14 @@ drawTangents('fig-two-tangents','图 12　过椭圆外一点 P 作两条切线�
 // 14. 蝴蝶定理/极线
 {
   const html=createFigure({id:'fig-butterfly',viewBox:'0 0 660 400',caption:'图 14　蝴蝶定理的配极形式：过 M 的两条弦 AB、CD，AC∩BD 与 AD∩BC 的连线是 M 的极线。',alt:'圆内两弦与对角点连线为极点极线'},ctx=>{
-    const cx=310,cy=200,R=150,M=[cx+28,cy+12];
+    const cx=310,cy=200,R=150,M=[cx+110,cy];
     ctx.raw(`<circle class="fig-curve" cx="${cx}" cy="${cy}" r="${R}"/>`);
     const interCircle=(ang)=>{
       const d=[Math.cos(ang),Math.sin(ang)];
       const oc=[M[0]-cx,M[1]-cy]; const B=2*dotp(oc,d); const C=dotp(oc,oc)-R*R; const disc=B*B-4*C; const sq=Math.sqrt(Math.max(0,disc));
       const t1=(-B+sq)/2,t2=(-B-sq)/2; return [[M[0]+t1*d[0],M[1]+t1*d[1]],[M[0]+t2*d[0],M[1]+t2*d[1]]];
     };
-    const [A,B]=interCircle(-25*D); const [C,Dp]=interCircle(55*D);
+    const [A,B]=interCircle(30*D); const [C,Dp]=interCircle(75*D);
     ctx.line(A[0],A[1],B[0],B[1],'fig-chord'); ctx.line(C[0],C[1],Dp[0],Dp[1],'fig-chord');
     const P=lineInter(A,C,B,Dp), Q=lineInter(A,Dp,B,C);
     if(P&&Q){ ctx.line(P[0],P[1],Q[0],Q[1],'fig-aux-accent'); }

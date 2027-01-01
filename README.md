@@ -1,6 +1,6 @@
 # 圆锥曲线教程（v7）
 
-一本中文圆锥曲线教材：从“曲线怎么生成”讲到“条件怎么翻译、题目怎么拆”，再讲到“方法怎么选、结论怎么来、题目怎么造”。v7 把方法收成 **15 章 + 附录 A–F + 独立题库**，正文 **31 个构建文件**，**18 张代码生成的内联 SVG 图**，成品 `圆锥曲线教程.pdf` 为 A4、**150 页、8.47 MB**，目录页码由两遍构建回填，带内部链接。
+一本中文圆锥曲线教材：从“曲线怎么生成”讲到“条件怎么翻译、题目怎么拆”，再讲到“方法怎么选、结论怎么来、题目怎么造”。v7 把方法收成 **15 章 + 附录 A–F + 独立题库**，正文 **31 个构建文件**，**18 张代码生成的内联 SVG 图**，成品 `圆锥曲线教程.pdf` 为 A4、**152 页、8.70 MB**（9,122,274 字节），目录页码由两遍构建回填，带内部链接与 565 条 PDF 书签。
 
 ## 结构
 
@@ -30,7 +30,7 @@
 - `题库/`：见上。
 - `figures/`：18 张 `*.html` 内联 SVG 图（由 `tools/figures/engine.mjs`、`sample-ch5.mjs`、`book-figs.mjs` 生成，正文用 `::: figure <id>` 引用）；`figures/README.md` 为图系统说明。
 - `tools/`：`mdcheck.py`、`check_refs.py`、`check_conclusions.py`、`check_bank.py`、`check_figures.py`、`check_migration.py`、`content_inventory.py`、`toc_pages.py`。
-- `build/`：`build.mjs` 生成 HTML（容器 + 内联图 + KaTeX），`print.mjs` 打印 PDF；`book.css` 为 forest-ink 主题；`toc.json`、`toc-pages.json` 为目录页码。
+- `build/`：`build.mjs` 生成 HTML（容器 + 内联图 + KaTeX），`print.mjs` 分块打印 PDF（缓存复用）、qpdf 合并、gs 叠加全局页码并重注入书签；`book.css` 为 forest-ink 主题；`toc.json`、`toc-pages.json` 为目录页码；`build/.chunks/` 为打印缓存（已 gitignore）。
 - `知识库/`：状态、方案、迁移映射、理论卡与候选方法卡；先看 `知识库/01-项目状态.md` 与 `知识库/07-当前交接.md`。
 - `90–99*.md`：历史校验记录，不进 PDF；`01-体系-v3.md`、`02-审计-母题完备性.md` 为设计/审计文档，不进 PDF。
 - `参考资料/`、`设计参考/`、`_tmp/`、`_migrate/` 为本地参考资料与临时目录（已 gitignore）。
@@ -53,7 +53,8 @@ python3 ../tools/toc_pages.py           # 回填目录页码（31 条）
 node build.mjs && node print.mjs        # 第二遍：带页码成品
 ```
 
-## 当前状态（2026-12-31）
+## 当前状态（2027-01-01）
 
+- **余白米参考入书**：2.5.3 距离积、3.3.7 纵坐标参数补充、5.2 Tips 快速退化、5.5.2 新增模型 5-E（轴点弦配对式）、8.6.1 退化双直线（选读）、11-A 交叉引用、A.10 与 D.3/D.8 边界补充；不新增 M 编号与编号结论/例题/公式标签。修复图 14 几何溢出（旧 PDF 误缩到 2/3 的根因），`print.mjs` 改分块打印并恢复 565 条书签；最终 PDF **152 页、8.70 MB（9,122,274 字节）**。
 - **v7 全流程完成**：基线 `pre-v7`（`f07eaaf`）、迁移映射 34 条；三定义独立成节、$e^2+\sigma^2=1$、焦半径口诀；方法库 3–9 章与题型/证明/命题篇迁移重写；15 张旧 SVG/PNG 全部替换为内联 SVG+KaTeX 图；三份参考提取与题库、一次性破解 22 式结论清单、覆盖审计；题库驱动新增 M40/M41；附录 A–F 重建；习题只保留 C 难度并重编号（33 题），附录 E/F 同步；两遍构建 PDF **138 页、8.44 MB**。
 - 校验：`mdcheck`、`check_refs`、`check_conclusions`（44 条编号结论、0 缺证明）、`check_bank`（393 题：精编 16 + 扩展题录 284 + 考试题 93、41 个 M 编号）、`check_figures`（18 图）、`check_migration`（34 条）全部通过。
