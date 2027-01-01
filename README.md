@@ -1,6 +1,6 @@
 # 圆锥曲线教程（v7）
 
-一本中文圆锥曲线教材：从“曲线怎么生成”讲到“条件怎么翻译、题目怎么拆”，再讲到“方法怎么选、结论怎么来、题目怎么造”。v7 把方法收成 **15 章 + 附录 A–F + 独立题库**，正文 **31 个构建文件**，**18 张代码生成的内联 SVG 图**，成品 `圆锥曲线教程.pdf` 为 A4、**155 页、9.05 MB**（9,491,979 字节），目录页码由两遍构建回填，带内部链接与 577 条 PDF 书签。
+一本中文圆锥曲线教材：从“曲线怎么生成”讲到“条件怎么翻译、题目怎么拆”，再讲到“方法怎么选、结论怎么来、题目怎么造”。v7 把方法收成 **15 章 + 附录 A–F + 独立题库**，正文 **31 个构建文件**，**18 张代码生成的内联 SVG 图**，成品 `圆锥曲线教程.pdf` 为 A4、**155 页、8.98 MB**（9,420,130 字节），目录页码由两遍构建回填，带内部链接与 577 条 PDF 书签。
 
 ## 结构
 
@@ -31,33 +31,43 @@
 - 正文/附录：`00-导论.md`、`09/29/39/49` 四篇导语、`10–15` 第 1 章、`20` 第 2 章、`30–36` 第 3–9 章、`40–43` 第 10–13 章、`50/51` 第 14–15 章、`60–65` 附录 A–F（共 31 个构建文件，按文件名排序）。
 - `题库/`：见上。
 - `figures/`：18 张 `*.html` 内联 SVG 图（由 `tools/figures/engine.mjs`、`sample-ch5.mjs`、`book-figs.mjs` 生成，正文用 `::: figure <id>` 引用）；`figures/README.md` 为图系统说明。
-- `tools/`：`mdcheck.py`、`check_refs.py`、`check_conclusions.py`、`check_bank.py`、`check_figures.py`、`check_migration.py`、`content_inventory.py`、`toc_pages.py`。
-- `build/`：`build.mjs` 生成 HTML（容器 + 内联图 + KaTeX），`print.mjs` 分块打印 PDF（缓存复用）、qpdf 合并、gs 叠加全局页码并重注入书签；`book.css` 为 forest-ink 主题；`toc.json`、`toc-pages.json` 为目录页码；`build/.chunks/` 为打印缓存（已 gitignore）。
+- `tools/`：`mdcheck.py`、`check_refs.py`、`check_conclusions.py`、`check_bank.py`、`check_figures.py`、`check_migration.py`、`check_all.py`（并行汇总全部校验）、`content_inventory.py`、`toc_pages.py`。
+- `build/`：`make.mjs` 一键两遍构建；`build.mjs` 生成 HTML（容器 + 内联图 + KaTeX 缓存），`print.mjs` 分块打印 PDF（分块/叠加层/整体缓存复用）、qpdf 合并并重注入书签；`browser.mjs` 自动定位 Chromium；`katex.mjs` 提供 KaTeX 渲染缓存；`build_sample.mjs` + `sample-themes.mjs` 生成六主题样章；`book.css` 为 forest-ink 主题；`toc.json`、`toc-pages.json` 为目录页码；`build/.chunks/`、`build/.cache/` 为缓存（已 gitignore）。
 - `知识库/`：状态、方案、迁移映射、理论卡与候选方法卡；先看 `知识库/01-项目状态.md` 与 `知识库/07-当前交接.md`。
 - `90–99*.md`：历史校验记录，不进 PDF；`01-体系-v3.md`、`02-审计-母题完备性.md` 为设计/审计文档，不进 PDF。
 - `参考资料/`、`设计参考/`、`_tmp/`、`_migrate/` 为本地参考资料与临时目录（已 gitignore）。
 
 ## 构建与校验
 
+Chromium 已装在 `build/.puppeteer/`，脚本会自动定位，无需手动设环境变量；依赖 `node`、`python3`、`qpdf`、`gs`。
+
 ```bash
 cd /home/aurzex/项目/圆锥曲线教程
-python3 tools/mdcheck.py *.md
-python3 tools/check_refs.py
-python3 tools/check_conclusions.py
-python3 tools/check_bank.py
-python3 tools/check_figures.py --require-all-html
-python3 tools/check_migration.py --report
 
+# 一键并行校验全部书稿检查（约 2 秒）
+python3 tools/check_all.py
+python3 tools/check_all.py --list           # 列出检查项
+python3 tools/check_all.py --only refs,figures -v
+
+# 一键两遍构建 PDF（自动回填目录页码；KaTeX / 分块 / 叠加层缓存默认开启）
 cd build
-export PUPPETEER_CACHE_DIR="$PWD/.puppeteer"
-node build.mjs && node print.mjs        # 第一遍：草稿
-python3 ../tools/toc_pages.py           # 回填目录页码（31 条）
-node build.mjs && node print.mjs        # 第二遍：带页码成品
+node make.mjs
+node make.mjs --fresh                       # 忽略全部缓存，强制重建
+node build.mjs && node print.mjs            # 也可分步运行
+python3 ../tools/toc_pages.py               # 仅回填目录页码（从 PDF 书签读取）
+
+# 版式样章（六套主题，默认 forest-ink）
+node build_sample.mjs --list
+node build_sample.mjs --theme ikb           # 支持逗号多选与中文名
+node build_sample.mjs --all                 # 串行构建全部主题（共享 Chromium）
+                                            # 内存充裕可用 --jobs N 并发；本机 3.7 GB 实测默认 1 更快
 ```
+
+`tools/mdcheck.py` 不带参数时默认检查根目录全部 `*.md`；单项检查仍可单独执行（`mdcheck.py`、`check_refs.py`、`check_conclusions.py`、`check_bank.py`、`check_figures.py --require-all-html`、`check_migration.py --report`）。
 
 ## 当前状态（2027-01-01）
 
-- **第 14–15 章扩充**：14.3.1 补极线的代数定义与互反性，14.4.1 补完全四边形的自极三角形调用，14.8 增模板六（点乘双根）与模板七（定比点差），14.9.1 补焦点三角形面积推导；15.6.1 补曲线系的自由度解释，15.10 补出题视角，15.11 补反推四个误区，并新增例 15.4–15.6 三道真题反推。例题 86→89、公式标签 50→53；最终 PDF **155 页、9.05 MB（9,491,979 字节）、577 条书签**。
+- **第 14–15 章扩充**：14.3.1 补极线的代数定义与互反性，14.4.1 补完全四边形的自极三角形调用，14.8 增模板六（点乘双根）与模板七（定比点差），14.9.1 补焦点三角形面积推导；15.6.1 补曲线系的自由度解释，15.10 补出题视角，15.11 补反推四个误区，并新增例 15.4–15.6 三道真题反推。例题 86→89、公式标签 50→53；最终 PDF **155 页、8.98 MB（9,420,130 字节）、577 条书签**。
 - **3.5.1 恒成立与存在性**：在 3.5 后新增 3.5.1，明确量词判别：恒成立拆对称/非对称部分比较系数，存在性把非对称条件作附加方程；厘清与目标值线束判别式（单点 $\exists$ 范围）的分工；同步 3.4.2、3.5、10.2、12.1.1、12.2、14 模板四、附录 A/B/D 与小结。最终 PDF **151 页、8.91 MB（9,344,240 字节）、566 条书签**。
 - **余白米参考入书**：2.5.3 距离积、3.3.7 纵坐标参数补充、5.2 Tips 快速退化、5.5.2 新增模型 5-E（轴点弦配对式）、8.6.1 退化双直线（选读）、11-A 交叉引用、A.10 与 D.3/D.8 边界补充；不新增 M 编号与编号结论/例题/公式标签。修复图 14 几何溢出（旧 PDF 误缩到 2/3 的根因），`print.mjs` 改分块打印并恢复 565 条书签；当时成品 **150 页、8.86 MB（9,285,438 字节）**。
 - **v7 全流程完成**：基线 `pre-v7`（`f07eaaf`）、迁移映射 34 条；三定义独立成节、$e^2+\sigma^2=1$、焦半径口诀；方法库 3–9 章与题型/证明/命题篇迁移重写；15 张旧 SVG/PNG 全部替换为内联 SVG+KaTeX 图；三份参考提取与题库、一次性破解 22 式结论清单、覆盖审计；题库驱动新增 M40/M41；附录 A–F 重建；习题只保留 C 难度并重编号（33 题），附录 E/F 同步；两遍构建 PDF **138 页、8.44 MB**。

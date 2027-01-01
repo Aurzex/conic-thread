@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """题库检查：结构、字段、题号唯一、方法编号存在、全量题录计数与索引一致。"""
 import argparse, os, re, sys, glob
+from collections import Counter
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 BANK = os.path.join(ROOT, '题库')
 
@@ -55,7 +56,7 @@ def main():
     if os.path.exists(idx):
         s = open(idx, encoding='utf-8').read()
         ids = re.findall(r'(?m)^\|\s*(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)\s*\|', s)
-        dup = {x for x in ids if ids.count(x) > 1}
+        dup = {x for x, n in Counter(ids).items() if n > 1}
         if dup: errs.append('总索引题号重复: ' + ', '.join(sorted(dup)))
         # 总索引中的精编行应与精编定义一致
         if set(ids) != full:

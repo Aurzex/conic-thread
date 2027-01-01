@@ -6,6 +6,10 @@
 """
 import re
 import sys
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+FIG_DIR = ROOT / "figures"
 
 
 def cells(line):
@@ -36,7 +40,7 @@ def cells(line):
 
 def check(path):
     errs = []
-    lines = open(path, encoding="utf-8").read().split("\n")
+    lines = Path(path).read_text(encoding="utf-8").split("\n")
 
     fences = [i for i, l in enumerate(lines, 1) if l.strip().startswith("```")]
     if len(fences) % 2:
@@ -113,8 +117,7 @@ def check(path):
                     if not fid:
                         errs.append(f"第 {n} 行 figure 容器缺少 id")
                     else:
-                        import os
-                        if not (os.path.exists(os.path.join("figures", fid + ".html")) or os.path.exists(os.path.join("figures", fid + ".svg"))):
+                        if not ((FIG_DIR / f"{fid}.html").exists() or (FIG_DIR / f"{fid}.svg").exists()):
                             errs.append(f"第 {n} 行 figure 缺少文件 figures/{fid}.html 或 .svg")
     if box_depth != 0:
         errs.append(f"::: 容器未闭合（最后打开行 {box_open_line}，剩余深度 {box_depth}）")
@@ -122,13 +125,23 @@ def check(path):
 
 
 def main():
+    files = sys.argv[1:] or [str(p) for p in sorted(ROOT.glob("*.md"))]
+    if not files:
+        print("未找到 Markdown 文件")
+        return 1
     bad = 0
-    for f in sys.argv[1:]:
+    for f in files:
+        if not Path(f).exists():
+            print("FAIL " + f)
+            print("     [ERR ] 文件不存在")
+            bad += 1
+            continue
         e = check(f)
         print(("OK   " if not e else "FAIL ") + f)
         for x in e:
             print("     [ERR ]", x)
         bad += bool(e)
+    print(f"共 {len(files)} 个文件，{bad} 个失败")
     return 1 if bad else 0
 
 

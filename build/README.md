@@ -1,70 +1,65 @@
 # 构建说明
 
-把项目根目录的 Markdown 合成为 PDF 与自包含 HTML。
+把项目根目录的 Markdown 合成为 `圆锥曲线教程.pdf` 与自包含的 `book.html`。
 
-## 依赖（已安装）
+## 依赖
 
 - `markdown-it` + `markdown-it-anchor` —— Markdown 解析
 - `katex` —— 公式渲染
-- `puppeteer` —— 自带 Chromium，用于打印 PDF
+- `puppeteer` —— 自带 Chromium（`build/.puppeteer/`，脚本自动定位，无需设 `PUPPETEER_CACHE_DIR`）
+- 系统命令：`qpdf`、`gs`、`python3`（`pdftotext` 仅作目录页码兜底）
 
-Chromium 装在 `build/.puppeteer/`（约 413 MB），npm 缓存装在 `build/.npm-cache/`（约 25 MB）。
-删掉这两个目录可以省空间，但下次构建需要重新下载。
+删掉 `build/.puppeteer/`（约 413 MB）和 `build/.npm-cache/`（约 25 MB）可以省空间，但下次构建需重新下载。
 
 ## 重新生成
 
 ```bash
 cd build
-export PUPPETEER_CACHE_DIR="$PWD/.puppeteer"
-
-node build.mjs     # 生成 book.html（自包含，图片内联为 data URI）
-node print.mjs     # 打印 ../圆锥曲线教程.pdf
+node make.mjs          # 一键：HTML → PDF → 目录页码 → 必要时第二遍
+node make.mjs --fresh  # 忽略 KaTeX / 分块 / 叠加层缓存
 ```
+
+分步：
+
+```bash
+node build.mjs                  # 生成 book.html（KaTeX 缓存 build/.cache/katex.json）
+node print.mjs                  # 生成 ../圆锥曲线教程.pdf（分块缓存 build/.chunks/）
+python3 ../tools/toc_pages.py   # 从 PDF 书签回填 build/toc-pages.json
+```
+
+`print.mjs` 的缓存：
+- `book.html` 未变且输出 PDF 存在时整本跳过；
+- 总页数不变时，页码 / 纸色 / 页脚叠加层直接复用缓存；
+- 合并、加纸色、叠页脚与页码由单次 `qpdf --empty --pages … --underlay … -- --overlay … -- --overlay … --` 完成；
+- 书签注入先用 `qpdf --show-object=trailer` 取 `/Root`，再按需读 catalog/pages JSON，最后 `--update-from-json` 写回。
 
 ## 脚本说明
 
 | 文件 | 作用 |
 |---|---|
-| `build.mjs` | 按文件名顺序合并 30 个章节文件；自定义 `$...$` / `$$...$$` 数学规则交给 KaTeX；SVG 内联为 data URI；生成目录与 A4 样式 |
-| `print.mjs` | puppeteer 加载 `book.html`，A4 打印，页脚带页码 |
-| `probe.mjs` | 调试用：检查 10 张图的加载状态与尺寸 |
+| `make.mjs` | 一键两遍构建：build → print → toc_pages → 页码变化时重跑 build/print；`--fresh` 忽略缓存 |
+| `build.mjs` | 合并根目录 31 个章节 Markdown，KaTeX 渲染（`--no-cache` 可禁用缓存），内联 SVG，生成目录与 `book.html` |
+| `print.mjs` | Chromium 分块打印（每块自带书签），qpdf 合并，叠加纸色 / 页脚 / 全局页码并重注入书签；`--fresh` 忽略缓存 |
+| `browser.mjs` | 统一启动 Chromium，自动使用 `build/.puppeteer/` |
+| `katex.mjs` | KaTeX 渲染 + 磁盘缓存（`build/.cache/katex.json`，按 katex 版本与行内/行间模式失效） |
+| `build_sample.mjs` | 生成六主题版式样章：`--list`、`--theme <id\|中文\|英文>`（逗号多选）、`--all`、`--jobs N`（默认 1，本机内存有限时并发会互相拖慢） |
+| `sample-themes.mjs` | 主题定义（`THEMES` / `STYLES` / `resolveTheme` / `listThemes`） |
+| `measure.mjs` | 按当前打印参数（A4、16/18/18mm、scale 2/3）估算版心与理论最少页数 |
+| `probe.mjs` | 调试用：检查插图加载状态与尺寸 |
+| `book.css` | forest-ink 主题样式 |
+| `toc.json` / `toc-pages.json` | 目录标题与回填页码 |
 
 ## 收录范围
 
-`build.mjs` 收录 `00-`、`09…56-` 共 30 个文件，排除：
+`build.mjs` 收录根目录 `00-`、`09…65-` 共 31 个章节文件，排除：
 
 - `01-`、`02-` —— 设计文档（体系、审计）
 - `9x-`、`99x-` —— 校验记录与归档大纲
+- `README.md`
 
-## 排版参数（紧凑版，77 页）
+## 实现要点
 
-| 项 | 值 |
-|---|---|
-| 正文字号 / 行距 | 7.55pt / 1.31 |
-| 页边距 | 11mm 11mm 13mm |
-| 表格 | 7.0pt，内边距 0.7mm |
-| 图片 | 最大高度 60mm |
-| 章节分页 | **不强制**（30 个文件连排，省下约 12 页）|
-
-要在"好看"与"页数"之间重新取舍，改 `build.mjs` 里 `<style>` 的这几项即可。
-
-实测：10.5pt / 1.75 / 强制分页 → 172 页；8.4pt → 91 页；7.7pt → 84 页；7.55pt + 压行距 → **77 页**。
-
-## 三个坑
-
-1. **KaTeX 默认输出 `htmlAndMathml`**，体积翻倍。已改为 `output: 'html'`。
-2. **`page.pdf()` 默认协议超时 30 秒**，这个体量会超时。已在 `print.mjs` 里设 `protocolTimeout` 与 `timeout` 为 900 秒。
-3. **`page-break-before: always` 很贵**：30 个章节各起新页，平均每章浪费半页。去掉后立即省下十几页，比压字号划算得多。
-
-## 页数是怎么定下来的
-
-不要凭感觉调字号。先用 `measure.mjs` 量：
-
-```bash
-node measure.mjs
-# 可打印高度(px): 1032
-# 内容总高度(px): 81384
-# 理论最少页数: 79
-```
-
-**理论最少页数**就是把所有内容无间隙堆起来所需的页数。实际页数减它，就是被分页规则浪费掉的部分。只有当理论值超过目标时，才需要动字号；否则先动间距与分页。
+1. **KaTeX 用 `output: 'html'`**，避免 MathML 让 HTML 体积翻倍。
+2. **`page.pdf()` 需要长超时**：`print.mjs` / `build_sample.mjs` 设 `protocolTimeout` 与 `timeout` 为 900 秒。
+3. **目录页码读 PDF 书签**：`qpdf --json=2 --json-key=outlines` 毫秒级，也避免正文提到篇名造成误判；Chromium 会把部分 h1 书签标题重复两遍，`toc_pages.py` 已兼容。
+4. **叠加层缓存**：页码 / 纸色 / 页脚只依赖总页数与颜色，缓存在 `build/.chunks/overlay/`。

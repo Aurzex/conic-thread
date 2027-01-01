@@ -1,13 +1,19 @@
 {
   "name": "build",
   "version": "1.0.0",
-  "description": "",
-  "main": "index.js",
+  "description": "圆锥曲线教程构建工具",
+  "private": true,
+  "type": "commonjs",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "build": "node make.mjs",
+    "html": "node build.mjs",
+    "pdf": "node print.mjs",
+    "sample": "node build_sample.mjs",
+    "themes": "node build_sample.mjs --list",
+    "check": "python3 ../tools/check_all.py",
+    "measure": "node measure.mjs"
   },
   "keywords": [],
-  "type": "commonjs",
   "dependencies": {
     "katex": "^0.19.1",
     "markdown-it": "^15.0.3",

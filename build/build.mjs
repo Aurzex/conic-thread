@@ -3,11 +3,29 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import anchor from 'markdown-it-anchor';
-import katex from 'katex';
+import { createKatexRenderer } from './katex.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
 const BOOK_CSS = fs.readFileSync(path.join(__dirname, 'book.css'), 'utf8');
+
+// ---------- CLI ----------
+const argv = process.argv.slice(2);
+if (argv.includes('--help') || argv.includes('-h')) {
+  console.log(`用法: node build.mjs [--no-cache]
+
+生成 build/book.html（自包含版式，内联样式与图，公式用 KaTeX 渲染）。
+  --no-cache  忽略 KaTeX 渲染缓存，强制重新渲染全部公式
+缓存文件: build/.cache/katex.json`);
+  process.exit(0);
+}
+for (const a of argv) {
+  if (a !== '--no-cache') {
+    console.error(`未知参数: ${a}（可用: --no-cache, --help）`);
+    process.exit(1);
+  }
+}
+const katexRenderer = createKatexRenderer({ cache: !argv.includes('--no-cache') });
 
 // ---------- 章目顺序 ----------
 const files = fs.readdirSync(ROOT)
@@ -65,14 +83,12 @@ const md = new MarkdownIt({ html: true, linkify: false, typographer: false })
   .use(anchor, { slugify: s => 'h-' + Buffer.from(s).toString('hex').slice(0, 16) });
 
 md.renderer.rules.math_inline = (tokens, idx) => {
-  try {
-    return katex.renderToString(tokens[idx].content, { displayMode: false, throwOnError: false, strict: false, output: 'html' });
-  } catch (e) { return `<code class="math-err">${escapeHtml(tokens[idx].content)}</code>`; }
+  const html = katexRenderer.render(tokens[idx].content, false);
+  return html ?? `<code class="math-err">${escapeHtml(tokens[idx].content)}</code>`;
 };
 md.renderer.rules.math_block = (tokens, idx) => {
-  try {
-    return `<div class="math-block">${katex.renderToString(tokens[idx].content, { displayMode: true, throwOnError: false, strict: false, output: 'html' })}</div>\n`;
-  } catch (e) { return `<pre class="math-err">${escapeHtml(tokens[idx].content)}</pre>\n`; }
+  const html = katexRenderer.render(tokens[idx].content, true);
+  return html ? `<div class="math-block">${html}</div>\n` : `<pre class="math-err">${escapeHtml(tokens[idx].content)}</pre>\n`;
 };
 function escapeHtml(s) {
   return s.replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
@@ -186,6 +202,9 @@ console.log('内联图片:', inlined, '张');
 
 const outHtml = path.join(__dirname, 'book.html');
 fs.writeFileSync(outHtml, htmlFinal, 'utf8');
+katexRenderer.save();
+const ks = katexRenderer.stats();
 console.log('HTML 已生成:', outHtml, `(${(htmlFinal.length/1024/1024).toFixed(1)} MB)`);
 console.log('章节文件:', files.length, '个');
 console.log('文件顺序:', files.slice(0, 5).join(', '), '…', files.slice(-3).join(', '));
+if (ks.hits + ks.misses) console.log(`KaTeX 缓存: 命中 ${ks.hits}，新渲染 ${ks.misses}`);
