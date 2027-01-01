@@ -7,11 +7,12 @@
   --font-sans:"Noto Sans CJK SC","Source Han Sans SC","Microsoft YaHei",sans-serif;
   --font-mono:"DejaVu Sans Mono","Noto Sans Mono",ui-monospace,monospace;
 }
+@page { size: A4; margin: 16mm 18mm 18mm; }
 html { background: var(--paper); -webkit-print-color-adjust: exact; }
 body {
   font-family: var(--font-serif);
   color: var(--text-body); font-size: 9.2pt; line-height: 1.78;
-  margin: 0; letter-spacing: 0;
+  margin: 0; padding: 0; letter-spacing: 0;
   line-break: strict; text-spacing-trim: normal; hanging-punctuation: allow-end;
   background: var(--paper);
 }
@@ -23,8 +24,8 @@ ul, ol { margin: 1.4mm 0 1.9mm; padding-left: 5.8mm; }
 li { margin: .65mm 0; }
 li::marker { color: var(--muted); }
 hr { border: 0; border-top: 1px solid var(--line-subtle); margin: 4mm 0; }
-code { font-family: var(--font-mono); font-size: .9em; background: var(--paper-2); padding: .1mm .8mm; }
-pre { background: var(--paper-2); padding: 2mm; overflow-x: auto; page-break-inside: avoid; font-size: 8pt; }
+code { font-family: var(--font-mono); font-size: .9em; background: transparent; border-bottom: 1px dotted var(--line-strong); padding: 0 .2mm; }
+pre { background: transparent; border-top: 1px solid var(--line-subtle); border-bottom: 1px solid var(--line-subtle); padding: 1.6mm 0; overflow-x: auto; page-break-inside: avoid; font-size: 8pt; }
 pre code { background: none; padding: 0; }
 
 /* 章标题 */
@@ -55,9 +56,9 @@ table strong { font-weight: 600; }
 .box p:last-child, .box ul:last-child, .box ol:last-child, .box table:last-child { margin-bottom: 0; }
 .box-title { font-family: var(--font-mono); font-weight: 600; font-size: 7.8pt; letter-spacing: .09em; margin-bottom: 1.4mm; display: flex; align-items: center; gap: 1.5mm; color: var(--accent); page-break-after: avoid; }
 .box-title::before { content: ""; width: 1.4mm; height: 1.4mm; background: var(--accent); flex: none; }
-.box-lead { background: var(--paper-2); border-left: 2px solid var(--accent); padding: 2.6mm 3.2mm; page-break-inside: avoid; }
+.box-lead { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); padding: 2.4mm 0; page-break-inside: avoid; }
 .box-method { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-subtle); padding: 2.2mm 0 2mm; page-break-inside: avoid; }
-.box-conclusion { background: var(--paper-2); border-left: 2px solid var(--accent); padding: 2.6mm 3.2mm; page-break-inside: avoid; }
+.box-conclusion { border-left: 2px solid var(--accent); padding: 2.2mm 0 2.2mm 3.2mm; page-break-inside: avoid; }
 .box-conclusion .box-title { font-size: 8.2pt; }
 .box-conclusion .math-block { margin: 1.2mm 0; }
 .box-proof { border-left: 1px solid var(--line-strong); padding: 1.2mm 0 1.2mm 3.4mm; margin: 2.6mm 0; color: var(--text-body); font-size: 8.9pt; page-break-inside: auto; }
@@ -66,8 +67,8 @@ table strong { font-weight: 600; }
 .box-example { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); padding: 2.6mm 0 1.8mm; margin: 3.4mm 0; page-break-inside: auto; }
 .box-example .box-title { color: var(--ink); font-size: 8.2pt; }
 .box-check { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2mm 0 1.6mm; margin: 3mm 0; page-break-inside: avoid; }
-.box-tips { border: 1px solid var(--line-strong); border-left: 2px solid var(--accent); padding: 2.2mm 3mm 1.8mm; margin: 3mm 0; font-size: 8.8pt; page-break-inside: avoid; }
-.box-answer { background: var(--paper-2); border-left: 1px solid var(--line-strong); padding: 2.4mm 3mm 1.8mm; margin: 3mm 0; font-size: 8.7pt; page-break-inside: auto; }
+.box-tips { border-top: 1px solid var(--line-subtle); border-bottom: 1px solid var(--line-subtle); border-left: 2px solid var(--accent); padding: 2mm 0 1.8mm 3mm; margin: 3mm 0; font-size: 8.8pt; page-break-inside: avoid; }
+.box-answer { border-left: 1px solid var(--line-strong); padding: 1.8mm 0 1.8mm 3mm; margin: 3mm 0; font-size: 8.7pt; page-break-inside: auto; }
 .box-answer .box-title { color: var(--muted); }
 .box-answer .box-title::before { background: var(--muted); }
 .box-map, .box-overview { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); padding: 2mm 0 1.4mm; margin: 3mm 0; page-break-inside: avoid; }
@@ -75,10 +76,13 @@ table strong { font-weight: 600; }
 .box-overview > table { font-size: 7.8pt; }
 .box-summary { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); padding: 2mm 0 1.4mm; margin: 3mm 0; page-break-inside: avoid; }
 .box-summary > table { margin: 0; width: 100%; }
-.box-note { background: var(--paper-2); border-left: 2px solid var(--line-strong); padding: 2mm 3mm; font-size: 8.6pt; }
+.box-note { border-left: 2px solid var(--line-strong); padding: 1.8mm 0 1.8mm 3mm; font-size: 8.6pt; }
 
 /* 插图 */
-.diagram { margin: 3.8mm auto 4.2mm; page-break-inside: avoid; max-width: 96%; }
+.diagram { margin: 3.8mm auto 4.2mm; page-break-inside: avoid; max-width: 84%; }
+#dandelin, #polar-line, #fig-two-tangents, #fig-butterfly, #fold-ellipse, #focal-incircle,
+#fig-hyperbola-uv, #fig-monge, #fig5-3-existence-hyperbola { max-width: 72%; }
+#fig-method-loop, #harmonic-division, #sigma-axis { max-width: 96%; }
 .fig-stage { position: relative; width: 100%; }
 .fig-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .fig-axis { fill: none; stroke: var(--line-strong); stroke-width: .8; stroke-dasharray: 2 4; }
@@ -95,6 +99,7 @@ table strong { font-weight: 600; }
 .fig-label .katex { font-size: 1em; }
 .fig-plain { font-family: var(--font-sans); font-size: 8pt; color: var(--text-secondary); }
 .fig-note { font-family: var(--font-sans); font-size: 7.6pt; color: var(--text-secondary); }
+.fig-ax { font-family: var(--font-mono); font-size: 8pt; color: var(--ink); }
 .fig-center { transform: translate(-50%, -50%); }
 .fig-start { transform: translate(0, -50%); }
 .fig-end { transform: translate(-100%, -50%); }
@@ -121,5 +126,5 @@ img { max-width: 100%; max-height: 70mm; display: block; margin: 2.5mm auto; }
 .toc li.chap .tt, .toc li.app .tt { padding-left: 5mm; }
 
 /* 图元补充 */
-.fig-node { fill: var(--paper-2); stroke: var(--line-strong); stroke-width: 1; }
+.fig-node { fill: var(--paper); stroke: var(--line-strong); stroke-width: 1; }
 .fig-bar { fill: var(--accent-soft); stroke: var(--line-strong); stroke-width: .8; }

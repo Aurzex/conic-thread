@@ -1,5 +1,7 @@
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import MarkdownIt from 'markdown-it';
 import katex from 'katex';
@@ -11,6 +13,33 @@ const SAMPLE_DIR = path.join(ROOT, '样例');
 const SRC = path.join(SAMPLE_DIR, '样章-第5章-中点与方向方法.md');
 const OUT_HTML = path.join(SAMPLE_DIR, '样章-第5章-中点与方向方法.html');
 const OUT_PDF = path.join(SAMPLE_DIR, '样章-第5章-中点与方向方法.pdf');
+
+function run(cmd, args) {
+  const r = spawnSync(cmd, args, { encoding: 'utf8' });
+  if (r.status !== 0) {
+    throw new Error(`${cmd} 失败 (${r.status})\n${r.stderr || r.stdout}`);
+  }
+  return r.stdout;
+}
+
+async function makeFooterPdf(pdfPath, totalPages, text) {
+  const browser = await puppeteer.launch({
+    timeout: 180000,
+    protocolTimeout: 900000,
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--allow-file-access-from-files', '--disable-gpu', '--font-render-hinting=none'],
+  });
+  const page = await browser.newPage();
+  const pages = Array.from({ length: totalPages }, () => '<div class="pg"></div>').join('');
+  const css = `@page { size: A4; margin: 0; } html, body { margin: 0; padding: 0; }
+.pg { width: 210mm; height: 296mm; page-break-after: always; }
+.pg:last-child { page-break-after: auto; }
+body::before { content: ${JSON.stringify(text)}; position: fixed; left: 18mm; bottom: 5mm;
+  font-family: "Noto Sans CJK SC", sans-serif; font-size: 7pt; letter-spacing: .04em; color: #5d665d; }`;
+  await page.setContent(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${pages}</body></html>`);
+  await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; });
+  await page.pdf({ path: pdfPath, format: 'A4', printBackground: false });
+  await browser.close();
+}
 
 // ---------- 数学公式插件（与 build.mjs 一致） ----------
 function mathPlugin(md) {
@@ -128,34 +157,34 @@ const bodyHtml = renderWithBoxes(raw);
 
 const cover = `
 <div class="cover">
-  <div class="cover-topline"><span>圆锥曲线教程 · v7 版式提案</span><span>MAGAZINE / FOREST INK</span></div>
-  <div class="cover-kicker">SAMPLE CHAPTER · 第 5 章</div>
+  <div class="cover-topline"><span>圆锥曲线教程 · 版式样章</span><span>MAGAZINE / FOREST INK</span></div>
+  <div class="cover-kicker">SAMPLE CHAPTER · 5</div>
   <h1 class="cover-title">版式样章</h1>
-  <div class="cover-sub">第二篇 方法库　/　中点与方向方法</div>
-  <p class="cover-lead">先看一章的实际排版，再定全书。以下样章对应现书稿第 4 章“中点”，按新的“方法库”排布重写；并采用《解题觉醒》式方法单元与歸藏设计（森林墨 · 杂志风）的版式规则：单强调色、纸色底、三线表、衬线正文、等宽标签。</p>
+  <div class="cover-sub">第二篇 方法库　/　5 中点与方向方法</div>
+  <p class="cover-lead">本样章展示第 5 章的实际排版。全书按同一套规则排布：整页纸色铺底，单强调色标记结构，三线表承载速查，衬线正文配无衬线表格与等宽标签。</p>
 
   <div class="cover-grid">
     <div class="cover-card">
       <div class="cover-card-title">设计规则（来自 dsh-guizang-design）</div>
       <ul>
-        <li><b>单强调色</b>：森林墨 <span class="mono">#2e6b4f</span> + 纸色 <span class="mono">#f5f1e8</span>；不用纯白纯黑，不用多色标签。</li>
+        <li><b>单强调色</b>：森林墨 <span class="mono">#2e6b4f</span> + 纸色 <span class="mono">#f5f1e8</span>；整页铺纸色，不用纯白纯黑、灰底块与多色标签。</li>
         <li><b>字体三级</b>：衬线标题与正文；无衬线表格与说明；等宽字体做标签、编号、图注。</li>
         <li><b>中文排版</b>：正文两端对齐、避头尾、行高 1.78；中文不用伪斜体，不首行缩进。</li>
-        <li><b>少线少框</b>：结论用纸色卡片 + 强调色左线；证明只留一条细线；例题用上下墨线夹住。</li>
+        <li><b>少线少框</b>：结论用强调色左线，上下留白；证明只留一条细线；例题用上下墨线夹住；章节定位用上下细线。</li>
         <li><b>三线表</b>：方法地图、结论通览、速查表统一去掉竖线与斑马底色。</li>
       </ul>
     </div>
     <div class="cover-card">
       <div class="cover-card-title">版式组件</div>
       <div class="legend-grid">
-        <div class="legend-item lg-conclusion"><span class="mono">结论</span><span>纸色卡片 + 强调色左线</span></div>
+        <div class="legend-item lg-conclusion"><span class="mono">结论</span><span>强调色左线，上下留白</span></div>
         <div class="legend-item lg-proof"><span class="mono">证明</span><span>左侧细线，无底色</span></div>
         <div class="legend-item lg-example"><span class="mono">一式拆解</span><span>上下墨线夹住</span></div>
         <div class="legend-item lg-check"><span class="mono">一眼洞穿</span><span>上下细线自检</span></div>
-        <div class="legend-item lg-tips"><span class="mono">Tips</span><span>细框 + 强调色左线</span></div>
+        <div class="legend-item lg-tips"><span class="mono">Tips</span><span>上下细线 + 强调色左线</span></div>
         <div class="legend-item lg-map"><span class="mono">通览 / 地图</span><span>三线表 + 等宽表头</span></div>
       </div>
-      <p class="cover-note">颜色只作功能锚点，不靠多色区分框型；正文黑白打印仍可读。</p>
+      <p class="cover-note">颜色只作功能锚点，不靠底色区分框型；正文黑白打印仍可读。</p>
     </div>
   </div>
 
@@ -179,12 +208,11 @@ const css = `
   --font-mono:"DejaVu Sans Mono","Noto Sans Mono",ui-monospace,monospace;
 }
 @page { size: A4; margin: 16mm 18mm 18mm; }
-html { background: var(--paper); }
-html { -webkit-print-color-adjust: exact; }
+html { background: var(--paper); -webkit-print-color-adjust: exact; }
 body {
   font-family: var(--font-serif);
   color: var(--text-body); font-size: 9.2pt; line-height: 1.78;
-  margin: 0; letter-spacing: 0;
+  margin: 0; padding: 0; letter-spacing: 0;
   line-break: strict; text-spacing-trim: normal; hanging-punctuation: allow-end;
   background: var(--paper);
 }
@@ -196,7 +224,7 @@ ul, ol { margin: 1.4mm 0 1.9mm; padding-left: 5.8mm; }
 li { margin: .65mm 0; }
 li::marker { color: var(--muted); }
 hr { border: 0; border-top: 1px solid var(--line-subtle); margin: 4mm 0; }
-code { font-family: var(--font-mono); font-size: .9em; background: var(--paper-2); padding: .1mm .8mm; }
+code { font-family: var(--font-mono); font-size: .9em; background: transparent; border-bottom: 1px dotted var(--line-strong); padding: 0 .2mm; }
 
 /* ---------- 封面 ---------- */
 .cover { page-break-after: always; padding-top: 10mm; }
@@ -206,19 +234,19 @@ code { font-family: var(--font-mono); font-size: .9em; background: var(--paper-2
 .cover-sub { font-family: var(--font-sans); font-size: 13pt; color: var(--accent); font-weight: 500; letter-spacing: .04em; }
 .cover-lead { margin-top: 8mm; max-width: 148mm; font-size: 10.2pt; line-height: 1.85; color: var(--text-secondary); }
 .cover-grid { display: grid; grid-template-columns: 1.15fr 1fr; gap: 5mm; margin-top: 10mm; }
-.cover-card { background: var(--paper-2); border-left: 2px solid var(--accent); padding: 4mm 4.5mm; }
+.cover-card { background: transparent; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); padding: 3.2mm 0 3.4mm; }
 .cover-card-title { font-family: var(--font-sans); font-size: 8.6pt; font-weight: 700; color: var(--accent); letter-spacing: .04em; margin-bottom: 2.5mm; }
 .cover-card ul { margin: 0; padding-left: 4.2mm; }
 .cover-card li { font-size: 8.5pt; line-height: 1.65; margin: 1.5mm 0; }
 .legend-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2mm; margin-bottom: 3mm; }
-.legend-item { font-family: var(--font-sans); font-size: 7.4pt; line-height: 1.35; padding: 1.8mm 2mm; background: var(--paper); border: 1px solid var(--line-subtle); display: flex; flex-direction: column; gap: .8mm; color: var(--muted); }
+.legend-item { font-family: var(--font-sans); font-size: 7.4pt; line-height: 1.35; padding: 1.4mm 0; background: transparent; border: none; display: flex; flex-direction: column; gap: .8mm; color: var(--muted); }
 .legend-item .mono { color: var(--ink); font-weight: 700; }
-.lg-conclusion { border-left: 2px solid var(--accent); }
-.lg-proof { border: none; border-left: 1px solid var(--line-strong); background: transparent; }
-.lg-example { border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); background: transparent; }
-.lg-check { border: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: transparent; }
-.lg-tips { border-left: 2px solid var(--accent); }
-.lg-map { border: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); background: transparent; }
+.lg-conclusion { border: none; border-left: 2px solid var(--accent); padding-left: 2mm; }
+.lg-proof { border: none; border-left: 1px solid var(--line-strong); padding-left: 2mm; }
+.lg-example { border: none; border-top: 2px solid var(--ink); border-bottom: 1px solid var(--ink); }
+.lg-check { border: none; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.lg-tips { border: none; border-top: 1px solid var(--line-subtle); border-bottom: 1px solid var(--line-subtle); border-left: 2px solid var(--accent); padding-left: 2mm; }
+.lg-map { border: none; border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); }
 .cover-note { font-family: var(--font-sans); font-size: 7.8pt; color: var(--muted); line-height: 1.6; margin: 0; text-align: left; }
 .cover-foot { margin-top: 13mm; padding-top: 3mm; border-top: 1px solid var(--line-strong); font-family: var(--font-sans); font-size: 8pt; color: var(--muted); line-height: 1.85; }
 .cover-foot b { font-family: var(--font-mono); font-size: .92em; font-weight: 600; color: var(--ink); }
@@ -244,17 +272,17 @@ thead th, tr:first-child th { border-top: 1px solid var(--ink); border-bottom: 1
 tbody tr:last-child td, tr:last-child td { border-bottom: 1px solid var(--line-strong); }
 table strong { font-weight: 600; }
 
-/* ---------- 盒子：单一强调色，靠线/纸色/字体区分 ---------- */
+/* ---------- 盒子：单一强调色，靠线与留白区分 ---------- */
 .box { margin: 3.2mm 0; padding: 0; page-break-inside: auto; }
 .box p:last-child, .box ul:last-child, .box ol:last-child, .box table:last-child { margin-bottom: 0; }
 .box-title { font-family: var(--font-mono); font-weight: 600; font-size: 7.8pt; letter-spacing: .09em; margin-bottom: 1.4mm; display: flex; align-items: center; gap: 1.5mm; color: var(--accent); page-break-after: avoid; }
 .box-title::before { content: ""; width: 1.4mm; height: 1.4mm; background: var(--accent); flex: none; }
 
-.box-lead { background: var(--paper-2); border-left: 2px solid var(--accent); padding: 2.6mm 3.2mm; page-break-inside: avoid; }
+.box-lead { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); padding: 2.4mm 0; page-break-inside: avoid; }
 .box-lead .box-title { color: var(--accent); }
 .box-method { border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-subtle); padding: 2.2mm 0 2mm; page-break-inside: avoid; }
 .box-method .box-title { color: var(--accent); }
-.box-conclusion { background: var(--paper-2); border-left: 2px solid var(--accent); padding: 2.6mm 3.2mm; page-break-inside: avoid; }
+.box-conclusion { border-left: 2px solid var(--accent); padding: 2.2mm 0 2.2mm 3.2mm; page-break-inside: avoid; }
 .box-conclusion .box-title { color: var(--accent); font-size: 8.2pt; }
 .box-conclusion .math-block { margin: 1.2mm 0; }
 .box-proof { border-left: 1px solid var(--line-strong); padding: 1.2mm 0 1.2mm 3.4mm; margin: 2.6mm 0; color: var(--text-body); font-size: 8.9pt; page-break-inside: auto; }
@@ -266,9 +294,9 @@ table strong { font-weight: 600; }
 .box-example > p, .box-example > .math-block, .box-example > ul, .box-example > ol { padding-left: 0; }
 .box-check { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 2mm 0 1.6mm; margin: 3mm 0; page-break-inside: avoid; }
 .box-check .box-title { color: var(--accent); }
-.box-tips { border: 1px solid var(--line-strong); border-left: 2px solid var(--accent); padding: 2.2mm 3mm 1.8mm; margin: 3mm 0; font-size: 8.8pt; page-break-inside: avoid; }
+.box-tips { border-top: 1px solid var(--line-subtle); border-bottom: 1px solid var(--line-subtle); border-left: 2px solid var(--accent); padding: 2mm 0 1.8mm 3mm; margin: 3mm 0; font-size: 8.8pt; page-break-inside: avoid; }
 .box-tips .box-title { color: var(--accent); }
-.box-answer { background: var(--paper-2); border-left: 1px solid var(--line-strong); padding: 2.4mm 3mm 1.8mm; margin: 3mm 0; font-size: 8.7pt; page-break-inside: auto; }
+.box-answer { border-left: 1px solid var(--line-strong); padding: 1.8mm 0 1.8mm 3mm; margin: 3mm 0; font-size: 8.7pt; page-break-inside: auto; }
 .box-answer .box-title { color: var(--muted); }
 .box-answer .box-title::before { background: var(--muted); }
 .box-map, .box-overview { border-top: 1px solid var(--ink); border-bottom: 1px solid var(--line-strong); padding: 2mm 0 1.4mm; margin: 3mm 0; page-break-inside: avoid; }
@@ -283,7 +311,10 @@ table strong { font-weight: 600; }
 .box-summary > table { margin: 0; width: 100%; }
 
 /* ---------- 插图：内联 SVG + KaTeX 标签 ---------- */
-.diagram { margin: 3.8mm auto 4.2mm; page-break-inside: avoid; max-width: 96%; }
+.diagram { margin: 3.8mm auto 4.2mm; page-break-inside: avoid; max-width: 84%; }
+#dandelin, #polar-line, #fig-two-tangents, #fig-butterfly, #fold-ellipse, #focal-incircle,
+#fig-hyperbola-uv, #fig-monge, #fig5-3-existence-hyperbola { max-width: 72%; }
+#fig-method-loop, #harmonic-division, #sigma-axis { max-width: 96%; }
 .fig-stage { position: relative; width: 100%; }
 .fig-svg { display: block; width: 100%; height: auto; overflow: visible; }
 .fig-axis { fill: none; stroke: var(--line-strong); stroke-width: .8; stroke-dasharray: 2 4; }
@@ -317,7 +348,7 @@ const html = `<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<title>圆锥曲线教程 · 版式样章（第 5 章 中点与方向方法）</title>
+<title>圆锥曲线教程 · 版式样章（5 中点与方向方法）</title>
 <link rel="stylesheet" href="file://${path.join(__dirname, 'node_modules/katex/dist/katex.min.css').split(path.sep).map(encodeURIComponent).join('/')}">
 <style>${css}</style>
 </head>
@@ -348,14 +379,55 @@ await page.pdf({
   format: 'A4',
   printBackground: true,
   outline: true,
-  displayHeaderFooter: true,
-  headerTemplate: '<div></div>',
-  footerTemplate: `<div style="width:100%;font-size:7pt;color:#5d665d;padding:0 18mm;display:flex;justify-content:space-between;font-family:'Noto Sans CJK SC',sans-serif;letter-spacing:.04em;">
-    <span>圆锥曲线教程 · v7 版式样章　/　第 5 章 中点与方向方法</span>
-    <span class="pageNumber"></span>
-  </div>`,
-  margin: { top: '16mm', bottom: '18mm', left: '18mm', right: '18mm' },
+  displayHeaderFooter: false,
 });
 await browser.close();
+
+const totalPages = Number(run('qpdf', ['--show-npages', OUT_PDF]).trim());
+const tmpDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sample-numbers-'));
+try {
+  const psPath = path.join(tmpDir, 'numbers.ps');
+  const numsPath = path.join(tmpDir, 'numbers.pdf');
+  const mergedPath = path.join(tmpDir, 'merged.pdf');
+  fs.writeFileSync(psPath, `%!PS
+<< /PageSize [595.92 841.92] >> setpagedevice
+/Helvetica findfont 7 scalefont setfont
+0.3647 0.4 0.3647 setrgbcolor
+1 1 ${totalPages} {
+  /n exch def
+  /s n 20 string cvs def
+  s stringwidth pop 544.9 exch sub 14.0 moveto
+  s show
+  showpage
+} for
+`);
+  run('gs', ['-q', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite',
+    '-dDEVICEWIDTHPOINTS=595.92', '-dDEVICEHEIGHTPOINTS=841.92', '-dFIXEDMEDIA',
+    `-sOutputFile=${numsPath}`, psPath]);
+  const bgPsPath = path.join(tmpDir, 'paper.ps');
+  const bgPath = path.join(tmpDir, 'paper.pdf');
+  fs.writeFileSync(bgPsPath, `%!PS
+<< /PageSize [595.92 841.92] >> setpagedevice
+1 1 ${totalPages} {
+  0.960784 0.945098 0.909804 setrgbcolor
+  newpath -5 -5 moveto 605 -5 lineto 605 850 lineto -5 850 lineto closepath fill
+  showpage
+} for
+`);
+  run('gs', ['-q', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite',
+    '-dDEVICEWIDTHPOINTS=595.92', '-dDEVICEHEIGHTPOINTS=841.92', '-dFIXEDMEDIA',
+    `-sOutputFile=${bgPath}`, bgPsPath]);
+  const footerPath = path.join(tmpDir, 'footer.pdf');
+  await makeFooterPdf(footerPath, totalPages, '圆锥曲线教程 · 版式样章　/　5 中点与方向方法');
+  const underPath = path.join(tmpDir, 'under.pdf');
+  const footPath = path.join(tmpDir, 'foot.pdf');
+  run('qpdf', [OUT_PDF, '--underlay', bgPath, '--', underPath]);
+  run('qpdf', [underPath, '--overlay', footerPath, '--', footPath]);
+  run('qpdf', [footPath, '--overlay', numsPath, '--', mergedPath]);
+  fs.copyFileSync(mergedPath, OUT_PDF);
+} finally {
+  fs.rmSync(tmpDir, { recursive: true, force: true });
+}
+
 const st = fs.statSync(OUT_PDF);
-console.log('PDF 完成:', OUT_PDF, `(${(st.size / 1024).toFixed(0)} KB)`);
+console.log('PDF 完成:', OUT_PDF, `(${(st.size / 1024).toFixed(0)} KB，${totalPages} 页)`);

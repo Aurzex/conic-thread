@@ -27,6 +27,25 @@ function qpdfJson(pdf, args) {
   return JSON.parse(run('qpdf', ['--json=2', ...args, pdf]));
 }
 
+async function makeFooterPdf(pdfPath, totalPages, text) {
+  const browser = await puppeteer.launch({
+    timeout: 180000,
+    protocolTimeout: 900000,
+    args: ['--no-sandbox', '--disable-dev-shm-usage', '--allow-file-access-from-files', '--disable-gpu', '--font-render-hinting=none'],
+  });
+  const page = await browser.newPage();
+  const pages = Array.from({ length: totalPages }, () => '<div class="pg"></div>').join('');
+  const css = `@page { size: A4; margin: 0; } html, body { margin: 0; padding: 0; }
+.pg { width: 210mm; height: 296mm; page-break-after: always; }
+.pg:last-child { page-break-after: auto; }
+body::before { content: ${JSON.stringify(text)}; position: fixed; left: 18mm; bottom: 5mm;
+  font-family: "Noto Sans CJK SC", sans-serif; font-size: 7pt; letter-spacing: .04em; color: #5d665d; }`;
+  await page.setContent(`<!DOCTYPE html><html><head><meta charset="utf-8"><style>${css}</style></head><body>${pages}</body></html>`);
+  await page.evaluate(async () => { if (document.fonts && document.fonts.ready) await document.fonts.ready; });
+  await page.pdf({ path: pdfPath, format: 'A4', printBackground: false });
+  await browser.close();
+}
+
 // qpdf --empty --pages 只保留主输入的文档级信息，分块书签会丢；
 // 这里把各块 outline 的页面引用改写到最终 PDF 的页面对象上，再注入。
 function injectOutlines(pdfPaths, finalPdf) {
@@ -114,7 +133,11 @@ function injectOutlines(pdfPaths, finalPdf) {
 }
 
 const html = fs.readFileSync(src, 'utf8');
-const head = html.slice(0, html.indexOf('</head>') + '</head>'.length);
+const printStyle = `<style>
+@page { size: A4; margin: 16mm 18mm 18mm; }
+body { padding: 0; }
+</style>`;
+const head = html.slice(0, html.indexOf('</head>')) + printStyle + '</head>';
 const tocDiv = html.slice(html.indexOf('<div class="toc">'), html.indexOf('<section'));
 const sections = [...html.matchAll(/<section class="doc" data-src="([^"]+)"[\s\S]*?<\/section>/g)]
   .map(m => ({ name: m[1], html: m[0] }));
@@ -157,11 +180,6 @@ if (fs.existsSync(statePath)) {
 }
 const nextState = {};
 
-const footerTemplate = `<div style="width:100%;font-size:7pt;color:#5d665d;
-      padding:0 18mm;display:flex;justify-content:space-between;
-      font-family:'Noto Sans CJK SC',sans-serif;letter-spacing:.04em;">
-      <span>圆锥曲线教程</span><span></span>
-    </div>`;
 const pdfOptions = (pdfPath, outline) => ({
   path: pdfPath,
   timeout: 900000,
@@ -169,10 +187,7 @@ const pdfOptions = (pdfPath, outline) => ({
   scale: 2 / 3,
   printBackground: true,
   outline,
-  displayHeaderFooter: true,
-  headerTemplate: '<div></div>',
-  footerTemplate,
-  margin: { top: '16mm', bottom: '18mm', left: '18mm', right: '18mm' },
+  displayHeaderFooter: false,
 });
 
 const pdfs = [];
@@ -244,11 +259,31 @@ run('gs', ['-q', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite',
   '-dDEVICEWIDTHPOINTS=595.92', '-dDEVICEHEIGHTPOINTS=841.92', '-dFIXEDMEDIA',
   `-sOutputFile=${numsPath}`, psPath]);
 
+const bgPsPath = path.join(chunksDir, 'paper.ps');
+const bgPath = path.join(chunksDir, 'paper.pdf');
+fs.writeFileSync(bgPsPath, `%!PS
+<< /PageSize [595.92 841.92] >> setpagedevice
+1 1 ${totalPages} {
+  0.960784 0.945098 0.909804 setrgbcolor
+  newpath -5 -5 moveto 605 -5 lineto 605 850 lineto -5 850 lineto closepath fill
+  showpage
+} for
+`);
+run('gs', ['-q', '-dBATCH', '-dNOPAUSE', '-sDEVICE=pdfwrite',
+  '-dDEVICEWIDTHPOINTS=595.92', '-dDEVICEHEIGHTPOINTS=841.92', '-dFIXEDMEDIA',
+  `-sOutputFile=${bgPath}`, bgPsPath]);
+const footerPath = path.join(chunksDir, 'footer.pdf');
+await makeFooterPdf(footerPath, totalPages, '圆锥曲线教程');
+const underPath = path.join(chunksDir, 'under.pdf');
+const footPath = path.join(chunksDir, 'foot.pdf');
+run('qpdf', [mergedPath, '--underlay', bgPath, '--', underPath]);
+run('qpdf', [underPath, '--overlay', footerPath, '--', footPath]);
+
 console.log('写入全局页码 …');
-run('qpdf', [mergedPath, '--overlay', numsPath, '--', out]);
+run('qpdf', [footPath, '--overlay', numsPath, '--', out]);
 const outlineCount = injectOutlines(pdfs, out);
 console.log(`书签: ${outlineCount} 条`);
-for (const f of [mergedPath, psPath, numsPath]) {
+for (const f of [mergedPath, psPath, numsPath, bgPsPath, bgPath, underPath, footerPath, footPath]) {
   try { fs.unlinkSync(f); } catch {}
 }
 fs.writeFileSync(statePath, JSON.stringify(nextState, null, 2));
