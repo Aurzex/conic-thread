@@ -12,7 +12,7 @@ def main():
     if not os.path.isdir(BANK):
         print('题库目录尚未建立：题库/')
         return 1 if args.require else 0
-    required = ['README.md', '00-总索引.md', '90-覆盖审计.md', '91-排除清单.md', '04-全量题录/README.md', '05-高三考试题汇总/README.md', '05-高三考试题汇总/00-索引.md']
+    required = ['README.md', '00-总索引.md', '90-覆盖审计.md', '91-排除清单.md', '04-全量题录/README.md', '05-高三考试题汇总/README.md', '05-高三考试题汇总/00-索引.md', '06-待转录题面/00-转录总表.md']
     errs = []
     for f in required:
         if not os.path.exists(os.path.join(BANK, f)):
@@ -20,7 +20,7 @@ def main():
     # 精编题定义（## Q-...）
     full = set()
     for path in glob.glob(os.path.join(BANK, '**', '*.md'), recursive=True):
-        if '04-全量题录' in path or '05-高三考试题汇总' in path or os.path.basename(path) in ('00-总索引.md','README.md'):
+        if '04-全量题录' in path or '05-高三考试题汇总' in path or '06-待转录题面' in path or os.path.basename(path) in ('00-总索引.md','README.md'):
             continue
         for m in re.finditer(r'(?m)^##\s+(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)', open(path, encoding='utf-8').read()):
             if m.group(1) in full:
@@ -93,9 +93,15 @@ def main():
                 used |= set(re.findall(r'\bM\d{2}\b', open(path, encoding='utf-8').read()))
         bad = used - valid
         if bad: errs.append('题号索引出现未知方法编号: ' + ', '.join(sorted(bad)))
+    transcripts = 0
+    tdir = os.path.join(BANK, '06-待转录题面')
+    for path in glob.glob(os.path.join(tdir, '*.md')):
+        if os.path.basename(path) in ('README.md', '00-转录总表.md'):
+            continue
+        transcripts += len(re.findall(r'(?m)^##\s+(Q-[A-Za-z0-9]+-[A-Za-z0-9-]+)', open(path, encoding='utf-8').read()))
     total = len(full | cat | exam)
     overlap = len(full & cat)
-    print(f'题库检查：精编 {len(full)} 道 + 题录行 {cat_rows} 行（新增 {len(cat-full)} 道，重合 {overlap} 道）+ 考试题 {exam_rows} 道 = 唯一题号 {total} 道（完整题 {len(full) + len(exam)} 道）；方法目录 {len(valid)} 个 M 编号')
+    print(f'题库检查：精编 {len(full)} 道 + 题录行 {cat_rows} 行（新增 {len(cat-full)} 道，重合 {overlap} 道）+ 考试题 {exam_rows} 道 = 原题录口径唯一题号 {total} 道（完整题 {len(full) + len(exam)} 道）；另已转录题面 {transcripts} 道；方法目录 {len(valid)} 个 M 编号')
     if errs:
         for e in errs: print('  -', e)
         return 1
