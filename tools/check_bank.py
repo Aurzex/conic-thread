@@ -29,11 +29,31 @@ def main():
     # 考试题（05 目录下的完整题面）
     exam = set(); exam_rows = 0
     for path in sorted(glob.glob(os.path.join(BANK, '05-高三考试题汇总', '0[1-9]-*.md'))):
-        found = re.findall(r'(?m)^##\s+(Q-EX-[A-Za-z0-9-]+)', open(path, encoding='utf-8').read())
+        text = open(path, encoding='utf-8').read()
+        found = re.findall(r'(?m)^##\s+(Q-EX-[A-Za-z0-9-]+)', text)
         exam_rows += len(found)
         if len(found) != len(set(found)):
             errs.append(f'{os.path.basename(path)} 考试题题号重复')
         exam |= set(found)
+        # 每道考试题必须含答案与解题过程，且标记后不能为空
+        sections = re.split(r'(?m)^(?=##\s+Q-EX-)', text)
+        for sec in sections:
+            qm = re.match(r'##\s+(Q-EX-[A-Za-z0-9-]+)', sec)
+            if not qm:
+                continue
+            qid = qm.group(1)
+            for label in ('答案', '解答'):
+                mm = re.search(r'(?m)^\*\*' + label + r'(?:[：:])?\*\*[：:]?', sec)
+                if not mm:
+                    errs.append(f'{qid} 缺少 **{label}**')
+                    continue
+                tail = sec[mm.end():]
+                nxt = re.search(r'(?m)^(?:\*\*|##\s)', tail)
+                body = (tail[:nxt.start()] if nxt else tail).strip()
+                if len(body) < 2:
+                    errs.append(f'{qid} 的 **{label}** 为空')
+                if re.search(r'待补|TODO|（略）|\(略\)', body):
+                    errs.append(f'{qid} 的 **{label}** 含占位符')
     exam_idx = os.path.join(BANK, '05-高三考试题汇总', '00-索引.md')
     if os.path.exists(exam_idx):
         eids = re.findall(r'(?m)^\|\s*(Q-EX-[A-Za-z0-9-]+)\s*\|', open(exam_idx, encoding='utf-8').read())
@@ -75,7 +95,7 @@ def main():
         if bad: errs.append('题号索引出现未知方法编号: ' + ', '.join(sorted(bad)))
     total = len(full | cat | exam)
     overlap = len(full & cat)
-    print(f'题库检查：精编 {len(full)} 道 + 题录行 {cat_rows} 行（新增 {len(cat-full)} 道，重合 {overlap} 道）+ 考试题 {exam_rows} 道 = 唯一题号 {total} 道；方法目录 {len(valid)} 个 M 编号')
+    print(f'题库检查：精编 {len(full)} 道 + 题录行 {cat_rows} 行（新增 {len(cat-full)} 道，重合 {overlap} 道）+ 考试题 {exam_rows} 道 = 唯一题号 {total} 道（完整题 {len(full) + len(exam)} 道）；方法目录 {len(valid)} 个 M 编号')
     if errs:
         for e in errs: print('  -', e)
         return 1
