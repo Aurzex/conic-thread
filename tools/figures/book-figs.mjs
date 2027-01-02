@@ -184,27 +184,21 @@ const reflectPoint = (p, l1, l2) => { const d=[l2[0]-l1[0],l2[1]-l1[1]]; const t
     ctx.line(cx-a-20,cy,cx+a+20,cy,'fig-axis'); ctx.line(cx,cy-b-15,cx,cy+b+15,'fig-axis');
     ctx.ellipse(cx,cy,a,b,'fig-curve');
     const alpha=35*D, k=Math.tan(alpha);
-    // line through F: y-cy=k(x-Fx); param x; substitute ellipse
-    const A=(1/(a*a))+ (k*k)/(b*b);
-    const Bq=-2*(k*k*F[0] + (cy-k*F[0]-cy)*0)/(b*b); // compute properly below using y=cy+k(x-Fx)
-    const C0=0;
-    // use relative to center with y = k x + m, m= cy - k*F[0] in screen coords; better solve in screen normalized:
-    // ellipse (x-cx)^2/a^2+(y-cy)^2/b^2=1; y=cy + k(x-Fx)
-    const m = -k*(F[0]-cx);
+    // 屏幕坐标 y 向下；倾斜角 α 在 x 轴上方，故直线斜率为 -k。
+    // 相对椭圆中心：yrel = -k*xrel + k*c；代入椭圆求两个交点。
+    const m=k*c;
     const qa=1/(a*a)+k*k/(b*b); const qb=-2*k*m/(b*b); const qc=m*m/(b*b)-1;
     const disc=qb*qb-4*qa*qc; const sq=Math.sqrt(Math.max(0,disc));
     const x1=(-qb-sq)/(2*qa), x2=(-qb+sq)/(2*qa);
-    const A1=[cx+x1, cy+k*(x1-(F[0]-cx))], A2=[cx+x2, cy+k*(x2-(F[0]-cx))];
-    // kind of coordinate confusion; ensure line passes F: use xrel=x-cx; if x1 chosen
-    // simpler: compute with y = cy + k*(x - F[0]); so m = cy - k*F[0] - cy = -k*F[0]? relative y=cy+k*(x-Fx)
-    // redo properly:
-    const m2 = -k*F[0]; // screen y = k x + m2
-    const y1=k*(cx+x1)+m2, y2=k*(cx+x2)+m2;
-    const P1=[cx+x1,y1], P2=[cx+x2,y2];
+    const P1=[cx+x1, cy-k*x1+m], P2=[cx+x2, cy-k*x2+m];
     ctx.line(P1[0],P1[1],P2[0],P2[1],'fig-chord');
+    const r=42;
+    ctx.path(`M ${f(F[0]+r)} ${f(F[1])} A ${r} ${r} 0 0 0 ${f(F[0]+r*Math.cos(alpha))} ${f(F[1]-r*Math.sin(alpha))}`,'fig-aux-accent');
     ctx.dot(F[0],F[1],'fig-dot-accent',3.6); ctx.dot(P1[0],P1[1],'fig-dot'); ctx.dot(P2[0],P2[1],'fig-dot');
-    ctx.label(F[0]+6,F[1]+14,'F',{anchor:'start'}); ctx.label(P1[0]+6,P1[1]-6,'A',{anchor:'start'}); ctx.label(P2[0]-6,P2[1]+12,'B',{anchor:'end'});
-    ctx.plain(P2[0]+50,P2[1]-20,'α',{anchor:'center',cls:'fig-note'});
+    ctx.label(F[0]+6,F[1]+14,'F',{anchor:'start'});
+    ctx.label(P1[0]+6,P1[1]+12,'A',{anchor:'start'});
+    ctx.label(P2[0]+6,P2[1]-6,'B',{anchor:'start'});
+    ctx.label(F[0]+(r+10)*Math.cos(alpha/2),F[1]-(r+10)*Math.sin(alpha/2),'\\alpha',{anchor:'start',cls:'fig-note'});
   });
   writeFigure(path.join(OUT,'fig-focal-angle.html'),html);
 }
